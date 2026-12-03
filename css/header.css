@@ -1,7 +1,10 @@
+@import url("variables.css");
+
 /*header mobile first*/
 
 .header-top {
   display: block;
+  margin-top: 20px;
 }
 
 .header-top_heading {
@@ -25,8 +28,8 @@
   justify-content: flex-end;
   align-items: center;
   gap: 80px;
-  border-top: 1px solid var(--color-boarder);
-  border-bottom: 1px solid var(--color-boarder);
+  border-top: 0.5px solid var(--color-boarder);
+  border-bottom: 0.5px solid var(--color-boarder);
   margin: 20px 0px;
   padding-top: 10px;
   padding-bottom: 10px;
