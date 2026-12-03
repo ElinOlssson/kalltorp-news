@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="style.css" />
+    <script href="script.js" defer></script>
   </head>
   <body>
     <header>
@@ -54,16 +55,18 @@
               <h2>Senaste nytt i området</h2>
               <a href="#">Visa alla nyheter → </a>
             </div>
+
             <div class="main-left-bottom_articles">
-              <article class="main-left-bottom_article">
-                <img src="delsjon" alt="article-image" />
-                <p>aktuellt</p>
-                <h3>nya planer för munkebäckstorget</h3>
-                <div class="main-left-bottom_article_date">
-                  <img src="icon" alt="icon_clock" />
-                  <time datetime="2026-12-02">2 dec</time>
-                </div>
-              </article>
+              <template id="article-template">
+                <article class="main-left-bottom_article">
+                  <img src="#" alt="" />
+                  <p></p>
+                  <h3></h3>
+                  <div class="main-left-bottom_article_date">
+                    <time></time>
+                  </div>
+                </article>
+              </template>
             </div>
           </section>
         </div>
@@ -81,6 +84,11 @@
             <h2></h2>
           </section>
         </div>
+      </div>
+      <div class="happenings">
+        <h2>På gång i Kålltorp</h2>
+        <a href="#">Fler evenemang </a>
+        <div class="happenings-cards"></div>
       </div>
     </main>
     <footer></footer>
