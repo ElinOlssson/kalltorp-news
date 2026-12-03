@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="css/import.css" />
-    <script href="script.js" defer></script>
+    <script src="script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,7 +28,7 @@
   <body>
     <header>
       <div class="header-top">
-        <h1 class="header-top_heading">Hej Kålltorp</h1>
+        <h1 class="header-top_heading">Kålltorpsbladet</h1>
         <p class="header-top_text">Nära naturen. Nära Varandra</p>
       </div>
       <nav class="header-middle">
@@ -46,42 +46,37 @@
     <main>
       <div class="main-section">
         <div class="main-left">
-          <section class="main-left-top">
-            <article class="main-left-top_article">
+            <section class="hero-content">
               <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrfnY24sHWM37DrVvNc5T-l7-9Lh0rthPz58T0AC5-8Q&s=10"
-                alt="article_image"
+                src="https://www.mikaelsvensson.com/photo/wp-content/uploads/2017/09/170901008.jpg"
+                alt="hero_image"
               />
-              <div class="main-left-top_article-content">
-                <p>Natur &amp; friluftsliv</p>
+              <div class="hero-content-text">
+                <p class="hero-content-text_title">Natur &amp; friluftsliv</p>
                 <h2>Delsjön - en livslång favorit.</h2>
-                <p>
+                <p class="hero-content-text_p">
                   Promenad, bad eller en stund i stillhet. Vi guidar till de
                   bästa platserna runt Delsjön.
                 </p>
-                <a href="delsjon.html" class="hero-link">Läs guiden → </a>
+                <button href="delsjon.html" class="hero-link">
+                  Läs guiden →
+                </button>
               </div>
-            </article>
-            <div class="main-left-top_button">
-              <button aria-label="Visa artikel 1"></button>
-              <button aria-label="Visa artikel 2"></button>
-              <button aria-label="Visa artikel 3"></button>
-            </div>
-          </section>
+            </section>
 
-          <section class="main-left-bottom">
-            <div class="main-left-bottom-heading">
+          <section class="article">
+            <div class="article_heading">
               <h2>Senaste nytt i området</h2>
               <a href="#">Visa alla nyheter → </a>
             </div>
 
-            <div class="main-left-bottom_articles">
+            <div class="article_cards">
               <template id="article-template">
-                <article class="main-left-bottom_article">
+                <article class="article_card">
                   <img src="#" alt="" />
                   <p></p>
                   <h3></h3>
-                  <div class="main-left-bottom_article_date">
+                  <div class="article_date">
                     <time></time>
                   </div>
                 </article>

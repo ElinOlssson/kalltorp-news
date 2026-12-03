@@ -1,0 +1,60 @@
+.article_heading {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px;
+}
+
+.article_heading h2 {
+  font-family: var(--font-heading-playfair);
+  font-size: 32px;
+  color: var(--color-primary);
+}
+
+.article_heading a {
+  font-family: var(--font-body-inter);
+  font-size: 16px;
+  color: var(--color-primary);
+}
+
+.article_cards {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+.article_card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.article_card img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media screen and (min-width: 1024px) {
+  .article_heading {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 20px 10px 5px;
+    align-items: center;
+  }
+
+  .article_heading h2 {
+    font-family: var(--font-heading-playfair);
+    font-size: 32px;
+  }
+  
+  .article_heading a {
+    font-family: var(--font-body-inter);
+    font-size: 16px;
+    color: var(--color-primary);
+  }
+
+  .article_heading a:hover {
+    text-decoration: none;
+  }
+}
