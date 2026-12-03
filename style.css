@@ -1,6 +1,7 @@
 * {
   box-sizing: border-box;
   margin: 0;
+  background-color: var(--color-background);
 }
 
 :root {
@@ -20,8 +21,56 @@
   --color-text-muted: #66665e;
   --color-text-light: #fdf6ed;
 
+  /*Border color */
+  --color-boarder: #B7B9AC;
+
   /* Fonts */
-  --font-heading-libre: "Libre Baskerville", serif;
   --font-heading-playfair: "Playfair Display", serif;
   --font-body-inter: "Inter", sans-serif;
+}
+
+/* header start */
+
+.header-top {
+  display: block;
+}
+
+.header-top_heading {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-heading-playfair);
+  font-size: 64px;
+  font-weight: 500;
+}
+
+.header-top_text {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-heading-playfair);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.header-middle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  border-top: 1px solid var(--color-boarder);
+  border-bottom: 1px solid var(--color-boarder);
+  margin: 20px 24px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.header-middle_category {
+  font-family: var(--font-body-inter);
+  font-size: 16px;
+  font-weight: 600;
+  color: #111111;
+  text-decoration: none;
+}
+
+.header-middle_category:hover {
+  text-decoration: underline;
 }
