@@ -1,0 +1,30 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  background-color: var(--color-background);
+}
+
+:root {
+  /*Background color*/
+  --color-background: #fdf6ed;
+  --color-surface: #f6efe4; /*police, weather section*/
+  --color-card: #fbf4e8;
+
+  /*Brand color*/
+  --color-primary: #162014;
+  --color-accent: #464f35;
+  --color-green-dark: #2c3822;
+  --color-green-light: #d8dcb6;
+
+  /* Text colors */
+  --color-text: #111111;
+  --color-text-muted: #66665e;
+  --color-text-light: #fdf6ed;
+
+  /*Border color */
+  --color-boarder: #b7b9ac;
+
+  /* Fonts */
+  --font-heading-playfair: "Playfair Display", serif;
+  --font-body-inter: "Inter", sans-serif;
+}
