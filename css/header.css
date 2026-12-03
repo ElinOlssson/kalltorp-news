@@ -1,4 +1,4 @@
-/* header mobile start */
+/*header mobile first*/
 
 .header-top {
   display: block;
@@ -22,72 +22,65 @@
 
 .header-middle {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   gap: 80px;
   border-top: 1px solid var(--color-boarder);
   border-bottom: 1px solid var(--color-boarder);
-  margin: 20px 24px;
+  margin: 20px 0px;
   padding-top: 10px;
   padding-bottom: 10px;
+  padding-right: 10px;
 }
 
 .header-middle_category {
-  font-family: var(--font-body-inter);
-  font-size: 16px;
-  font-weight: 600;
-  color: #111111;
-  text-decoration: none;
+  display: none;
 }
 
-.header-middle_category:hover {
-  text-decoration: underline;
+.header-middle img {
+  display: block;
+  height: 30px;
+  width: 30px;
 }
-
-/*header mobile end*/
 
 /* Desktop*/
 @media screen and (min-width: 1024px) {
+  .header-top_heading {
+    font-size: 64px;
+  }
 
-.header-top {
-  display: block;
-}
+  .header-top_text {
+    display: flex;
+    justify-content: center;
+    font-size: 18px;
+  }
 
-.header-top_heading {
-  font-size: 64px;
-  font-weight: 500;
-}
+  .header-middle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    border-top: 1px solid var(--color-boarder);
+    border-bottom: 1px solid var(--color-boarder);
+    margin: 20px 24px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
 
-.header-top_text {
-  display: flex;
-  justify-content: center;
-  font-family: var(--font-heading-playfair);
-  font-size: 18px;
-  font-weight: 400;
-}
+  .header-middle_category {
+    display: block;
+    font-family: var(--font-body-inter);
+    font-size: 16px;
+    font-weight: 600;
+    color: #111111;
+    text-decoration: none;
+  }
 
-.header-middle {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 80px;
-  border-top: 1px solid var(--color-boarder);
-  border-bottom: 1px solid var(--color-boarder);
-  margin: 20px 24px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
+  .header-middle_category:hover {
+    text-decoration: underline;
+  }
 
-.header-middle_category {
-  font-family: var(--font-body-inter);
-  font-size: 16px;
-  font-weight: 600;
-  color: #111111;
-  text-decoration: none;
-}
-
-.header-middle_category:hover {
-  text-decoration: underline;
-}
-
+  .header-middle img {
+    display: none;
+  }
 }
