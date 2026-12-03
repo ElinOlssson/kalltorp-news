@@ -4,8 +4,8 @@ async function getArticles() {
   const articles = await response.json();
 
   //hämtar containern & template taggen där jag ska lägga in card infon
-  const articleContainer = document.querySelector(".main-left-bottom_articles");
-  const articleTemplate = document.querySelector(".article-template");
+  const articleContainer = document.querySelector(".article_cards");
+  const articleTemplate = document.querySelector("#article-template");
 
   //Visar bara de 3 senaste articlarna på sidan
   const latestArticles = articles.slice(0, 3);

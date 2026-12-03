@@ -1,20 +1,18 @@
-@import url("variables.css");
-
 .main-section {
   display: block;
-  margin: 20px;
+  margin: 0px;
 }
 
-.main-left-top_article {
+.hero-content {
   position: relative;
 }
 
-.main-left-top_article img {
+.hero-content img {
   display: block;
   width: 100%;
 }
 
-.main-left-top_article-content {
+.hero-content-text {
   display: flex;
   flex-direction: column;
   position: absolute;
@@ -23,30 +21,36 @@
   row-gap: 10px;
 }
 
-.main-left-top_article-content_title {
+.hero-content-text_title {
   font-family: var(--font-body-inter);
   color: #fdf6ed;
+  font-size: 12px;
 }
 
-.main-left-top_article-content h2 {
+.hero-content-text h2 {
   font-family: var(--font-heading-playfair);
   color: white;
-  font-size: 32px;
-  padding-top: 60px;
+  font-size: 24px;
+  padding-top: 65px;
 }
 
-.main-left-top_article-content_p {
-  padding-top: 90px;
+.hero-content-text_p {
+  font-family: var(--font-body-inter);
+  padding-top: 30px;
+  font-size: 12px;
+  font-weight: 300;
   color: white;
 }
 
-.main-left-top_article-content button {
+.hero-content-text button {
   display: block;
   width: 30%;
-  background-color: rgb(11, 119, 25);
-  padding: 7px 10px 7px 5px;
+  font-size: 12px;
+  background-color: var(--color-primary);
+  padding: 7px 5px 7px 5px;
   color: white;
 }
+
 
 @media screen and (min-width: 1024px) {
   .main-section {
@@ -56,26 +60,36 @@
     gap: 20px;
   }
 
-  .main-left-top_article {
+  .hero-content {
     margin-top: 30px;
   }
 
-  .main-left-top_article-content {
+  .hero-content-text {
     position: absolute;
     top: 25px;
     left: 40px;
     gap: 30px;
   }
 
-  .main-left-top_article-content h2 {
+
+  .hero-content-text_title {
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  .hero-content-text h2 {
     padding-top: 220px;
     font-size: 56px;
   }
 
-  .main-left-top_article-content button {
+  .hero-content-text_p {
+    margin-top: 60px;
+    font-size: 16px;
+  }
+
+  .hero-content-text button {
     display: block;
     width: 30%;
-    background-color: rgb(11, 119, 25);
     padding: 7px 10px 7px 5px;
     color: white;
   }
