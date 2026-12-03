@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Nya planer för Munkebäckstorget",
+    "h3": "Aktuellt",
+    "image": "images/munkeback.jpg",
+    "date": "2026-12-02"
+  },
+  {
+    "title": "Vinterpromenader runt Delsjön",
+    "h3": "Natur & friluftsliv",
+    "image": "images/delsjon.jpg",
+    "date": "2026-12-01"
+  },
+  {
+    "title": "Julmarknad i Kålltorp",
+    "h3": "Lokalt",
+    "image": "images/julmarknad.jpg",
+    "date": "2026-11-30"
+  }
+]
