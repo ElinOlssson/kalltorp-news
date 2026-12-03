@@ -1,0 +1,16 @@
+
+.main-left-top_article {
+    position: relative;
+}
+
+
+
+.main-left-top_article img {
+    display: block;
+}
+
+.main-left-top_article-content {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
