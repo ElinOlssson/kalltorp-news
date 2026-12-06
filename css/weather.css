@@ -1,0 +1,11 @@
+
+
+.main-right-weather {
+    display: block;
+    max-width: auto;
+    height: 200px;
+    background-color:rgb(219, 226, 223);
+    margin-right: 25px;
+    margin-top: 30px;
+    border-radius: 10px;
+}
