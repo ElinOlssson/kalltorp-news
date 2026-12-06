@@ -32,8 +32,13 @@ getArticles();
 async function getWeatherData() {
   const response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=57.71747&longitude=12.02439&hourly=temperature_2m,weather_code,precipitation_probability,is_day&models=best_match&current=weather_code,temperature_2m,precipitation,is_day&timezone=auto&forecast_days=3");
   const data = await response.json();
-
   console.log(data);
+
+  const temperature = document.querySelector(".weather-time_temperature");
+
+  getTemperatureHour => (
+    temperature.textContent = data.temperature_2m
+  )
 }
 
 getWeatherData();
