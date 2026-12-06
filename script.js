@@ -27,6 +27,38 @@ async function getArticles() {
 
 getArticles();
 
+const weatherCodes = {
+  0: "clear-day.svg",
+  1: "mostly-clear-day.svg",
+  2: "partly-cloudy-day.svg",
+  3: "cloudy.svg",
+  45: "fog.svg",
+  48: "fog.svg",
+  51: "drizzle.svg",
+  53: "drizzle.svg",
+  55: "drizzle.svg",
+  56: "sleet.svg",
+  57: "sleet.svg",
+  61: "rain.svg",
+  63: "rain.svg",
+  65: "extreme-rain.svg",
+  66: "sleet.svg",
+  67: "sleet.svg",
+  71: "snow.svg",
+  73: "snow.svg",
+  75: "snow.svg",
+  77: "snow.svg",
+  80: "rain.svg",
+  81: "rain.svg",
+  82: "extreme-rain.svg",
+  85: "snow.svg",
+  86: "snow.svg",
+  95: "thunderstorms.svg",
+  96: "thunderstorms-rain.svg",
+  97: "thunderstorms.svg",
+  99: "thunderstorms-rain.svg",
+};
+
 async function getWeatherData() {
   const response = await fetch(
     "https://api.open-meteo.com/v1/forecast?latitude=57.71747&longitude=12.02439&hourly=temperature_2m,weather_code,precipitation_probability,is_day&models=best_match&current=weather_code,temperature_2m,precipitation,is_day&timezone=auto&forecast_days=3",
@@ -51,17 +83,33 @@ async function getWeatherData() {
     }
   });
 
-  const hours = document.querySelectorAll(".weather-time_current, .weather-time_hour");
+  const hours = document.querySelectorAll(
+    ".weather-current_hour, .weather-time_hour",
+  );
 
   hours.forEach((hour, index) => {
     if (index === 0) {
-      hour.textContent = 'Just nu';
+      hour.textContent = "Just nu";
     } else {
       hour.textContent = data.hourly.time[startIndex + index - 1].slice(11, 16);
     }
-  })
+  });
+  console.log(temperatures.length);
+  console.log(hours.length);
 
+  const icons = document.querySelectorAll(
+    ".weather-current_icon, .weather-time_icon",
+  );
 
+  icons.forEach((icon, index) => {
+    if (index === 0) {
+      icon.src = "images/weather/" + weatherCodes[data.current.weather_code];
+    } else {
+      icon.src =
+        "images/weather/" +
+        weatherCodes[data.hourly.weather_code[startIndex + index - 1]];
+    }
+  });
 }
 
 getWeatherData();
