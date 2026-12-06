@@ -88,36 +88,28 @@
           <section class="main-right-weather">
             <h2>Vädret i Kålltorp</h2>
             <div class="weather-content">
-              <div class="weather-current">
-                <img src="#" alt="" />
-                <div class="weather-current_info">
-                  <p class="weather-current_temperature"></p>
-                  <p class="weather-current_description"></p>
+              <template id="weather-template">
+                <div class="weather-time">
+                  <p class="weather-time_name"></p>
+                  <img class="weather-time_icon" alt="" />
+                  <p class="weather-time_temperature"></p>
+                  <p class="weather-time_description"></p>
                 </div>
-              </div>
-              <div class="weather-forecast">
-                <template id="weather-template">
-                  <div class="weather-day">
-                    <p class="weather-day_name"></p>
-                    <img class="weather-day_icon" alt="" />
-                    <p class="weather-day_temperature"></p>
-                  </div>
-                </template>
-              </div>
+              </template>
             </div>
-          </section>
-          <section class="main-right-traffic">
-            <h2></h2>
-          </section>
-          <section class="main-right-police">
-            <div class="police-top">
-              <h2>Blåljus i närområdet</h2>
-            </div>
-          </section>
-          <section class="main-right-construction">
-            <h2></h2>
           </section>
         </div>
+        <section class="main-right-traffic">
+          <h2></h2>
+        </section>
+        <section class="main-right-police">
+          <div class="police-top">
+            <h2>Blåljus i närområdet</h2>
+          </div>
+        </section>
+        <section class="main-right-construction">
+          <h2></h2>
+        </section>
       </div>
       <div class="happenings">
         <h2>På gång i Kålltorp</h2>
