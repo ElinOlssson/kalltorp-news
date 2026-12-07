@@ -10,6 +10,10 @@
     border-radius: 10px;
 }
 
+.main-right-weather:hover {
+    cursor: pointer;
+}
+
 .weather-content {
     display: grid;
     grid-template-columns: 1.5fr 1fr ;

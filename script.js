@@ -161,8 +161,13 @@ async function getWeatherData() {
   });
 
   const description = document.querySelector(".weather-current_description");
-
   description.textContent = weatherDescriptions[data.current.weather_code];
 }
 
 getWeatherData();
+
+const weatherSite = document.querySelector(".main-right-weather");
+
+weatherSite.addEventListener("click", () => {
+  window.location.href = "weather.html";
+});
