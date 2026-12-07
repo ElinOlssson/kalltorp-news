@@ -59,6 +59,12 @@ const weatherCodes = {
   99: "thunderstorms-rain.svg",
 };
 
+const weatherCodesNight = {
+  0: "clear-night.svg",
+  1: "mostly-clear-night.svg",
+  2: "partly-cloudy-night.svg",
+};
+
 async function getWeatherData() {
   const response = await fetch(
     "https://api.open-meteo.com/v1/forecast?latitude=57.71747&longitude=12.02439&hourly=temperature_2m,weather_code,precipitation_probability,is_day&models=best_match&current=weather_code,temperature_2m,precipitation,is_day&timezone=auto&forecast_days=3",
@@ -101,15 +107,23 @@ async function getWeatherData() {
     ".weather-current_icon, .weather-time_icon",
   );
 
+  function weatherIconDayOrNight(weatherCode, is_day) {
+    if (is_day === 0 && weatherCodesNight[weatherCode]) {
+      return weatherCodesNight[weatherCode];
+    } else {
+      return weatherCodes[weatherCode];
+    }
+  }
+
   icons.forEach((icon, index) => {
     if (index === 0) {
-      icon.src = "images/weather/" + weatherCodes[data.current.weather_code];
+      icon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
     } else {
       icon.src =
         "images/weather/" +
-        weatherCodes[data.hourly.weather_code[startIndex + index - 1]];
-    }
-  });
+        weatherIconDayOrNight(data.hourly.weather_code[startIndex + index -1], data.hourly.is_day[startIndex + index -1]);
+      }
+    });
 }
 
 getWeatherData();
