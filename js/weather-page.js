@@ -14,7 +14,7 @@ async function weatherPage() {
 
   /*rest of the days weatherdata*/
 
-  const weatherContainer = document.querySelector(".weatherpage-all");
+  const weatherContainer = document.querySelector("weatherpage-forecast");
   const weatherTemplate = document.querySelector(".weatherpage-template");
 
   const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
