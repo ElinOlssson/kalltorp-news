@@ -55,8 +55,38 @@ const weatherCodes = {
   86: "snow.svg",
   95: "thunderstorms.svg",
   96: "thunderstorms-rain.svg",
-  97: "thunderstorms.svg",
   99: "thunderstorms-rain.svg",
+};
+
+const weatherDescriptions = {
+  0: "Klart",
+  1: "Mestadels klart",
+  2: "Delvis molnigt",
+  3: "Molnigt",
+  45: "Dimma",
+  48: "Frostdimma",
+  51: "Lätt duggregn",
+  53: "Måttligt duggregn",
+  55: "Kraftigt duggregn",
+  56: "Lätt underkylt duggregn",
+  57: "Kraftigt underkylt duggregn",
+  61: "Lätt regn",
+  63: "Måttligt regn",
+  65: "Kraftigt regn",
+  66: "Lätt underkylt regn",
+  67: "Kraftigt underkylt regn",
+  71: "Lätt snöfall",
+  73: "Måttligt snöfall",
+  75: "Kraftigt snöfall",
+  77: "Snökorn",
+  80: "Lätta regnskurar",
+  81: "Måttliga regnskurar",
+  82: "Kraftiga regnskurar",
+  85: "Lätta snöbyar",
+  86: "Kraftiga snöbyar",
+  95: "Åska",
+  96: "Åska med lätt hagel",
+  99: "Åska med kraftigt hagel",
 };
 
 const weatherCodesNight = {
@@ -64,6 +94,14 @@ const weatherCodesNight = {
   1: "mostly-clear-night.svg",
   2: "partly-cloudy-night.svg",
 };
+
+function weatherIconDayOrNight(weatherCode, is_day) {
+  if (is_day === 0 && weatherCodesNight[weatherCode]) {
+    return weatherCodesNight[weatherCode];
+  } else {
+    return weatherCodes[weatherCode];
+  }
+}
 
 async function getWeatherData() {
   const response = await fetch(
@@ -107,23 +145,24 @@ async function getWeatherData() {
     ".weather-current_icon, .weather-time_icon",
   );
 
-  function weatherIconDayOrNight(weatherCode, is_day) {
-    if (is_day === 0 && weatherCodesNight[weatherCode]) {
-      return weatherCodesNight[weatherCode];
-    } else {
-      return weatherCodes[weatherCode];
-    }
-  }
-
   icons.forEach((icon, index) => {
     if (index === 0) {
-      icon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
+      icon.src =
+        "images/weather/" +
+        weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
     } else {
       icon.src =
         "images/weather/" +
-        weatherIconDayOrNight(data.hourly.weather_code[startIndex + index -1], data.hourly.is_day[startIndex + index -1]);
-      }
-    });
+        weatherIconDayOrNight(
+          data.hourly.weather_code[startIndex + index - 1],
+          data.hourly.is_day[startIndex + index - 1],
+        );
+    }
+  });
+
+  const description = document.querySelector(".weather-current_description");
+
+  description.textContent = weatherDescriptions[data.current.weather_code];
 }
 
 getWeatherData();
