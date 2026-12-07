@@ -1,30 +1,29 @@
 async function weatherPage() {
   const data = await getWeatherData();
 
-  const currentNow = document.querySelector(".weatherpage-current_now");
-
-  const currentTemperature = document.querySelector(
-    ".weatherpage-current_temperature",
-  );
-
-  const currentIcon = document.querySelector(".weatherpage-current_icon");
-
-  const currentDescription = document.querySelector(
-    ".weatherpage-current_description",
-  );
-
   /*current section*/
+  const currentNow = document.querySelector(".weatherpage-current_now");
+  const currentTemperature = document.querySelector(".weatherpage-current_temperature");
+  const currentIcon = document.querySelector(".weatherpage-current_icon");
+  const currentDescription = document.querySelector(".weatherpage-current_description");
+
   currentNow.textContent = "Just nu";
-  currentTemperature.textContent =
-    Math.round(data.current.temperature_2m) + "°";
-  currentIcon.src = "images/weather/" + weatherIconDayOrNight(
-    data.current.weather_code,
-    data.current.is_day,
-  );
-  currentDescription.textContent =
-    weatherDescriptions[data.current.weather_code];
+  currentTemperature.textContent = Math.round(data.current.temperature_2m) + "°";
+  currentIcon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
+  currentDescription.textContent = weatherDescriptions[data.current.weather_code];
 
   /*rest of the days weatherdata*/
+
+  const weatherContainer = document.querySelector(".weatherpage-all");
+  const weatherTemplate = document.querySelector(".weatherpage-template");
+
+  const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
+
+  for (let i = nextHourIndex; i < 24; i++) {
+    const row = weatherTemplate.content.cloneNode(true);
+    row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
+    weatherContainer.appendChild(row);
+  }
 }
 
 weatherPage();
