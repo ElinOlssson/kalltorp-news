@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="css/import.css" />
-    <script src="script.js" defer></script>
+    <script src="js/weather-api.js" defer></script>
+    <script src="weathersite.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -45,10 +46,10 @@
 
     <main>
       <div class="main-right">
+        <h2>Vädret i Kålltorp</h2>
         <section class="main-right-weather">
-          <div class="weather-content">
+          <div class="weather-content_site">
             <div class="weather-current">
-              <h2>Vädret i Kålltorp</h2>
               <p class="weather-current_hour"></p>
               <div class="weather-current_tempicon">
                 <p class="weather-current_temperature"></p>
@@ -57,12 +58,12 @@
               <p class="weather-current_description"></p>
             </div>
             <div class="weather-time-section">
-              <div class="weather-time">
+              <template class="weather-template">
                 <p class="weather-time_hour"></p>
                 <img class="weather-time_icon" alt="" />
                 <p class="weather-time_temperature"></p>
                 <p class="weather-time_description"></p>
-              </div>
+              </template>
             </div>
           </div>
         </section>
