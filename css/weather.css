@@ -9,3 +9,64 @@
     margin-top: 30px;
     border-radius: 10px;
 }
+
+.weather-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr ;
+    
+}
+
+.weather-current {
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+.weather-current h2 {
+    font-family: var(--font-heading-playfair);
+}
+
+.weather-current_hour {
+    font-family: var(--font-body-inter);
+}
+
+
+.weather-current_icon {
+    max-width: 180px;
+    max-height: auto;
+    margin-left: -20px;
+}
+
+
+.weather-current_tempicon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -50px;
+    margin-left: 10px;
+    gap: 0;
+}
+
+.weather-current_temperature {
+    font-size: 64px;
+}
+
+
+/* resterande väderprognoser */
+.weather-time-section {
+    display: block;
+    margin-top: 40px;
+    border-left: 1px solid var(--color-text-muted);
+    margin-left: -10px;
+}
+
+.weather-time {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 30px;
+}
+
+.weather-time_icon {
+    max-width: 40px;
+    height: auto;
+}
