@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="css/import.css" />
+    <script src="js/header.js" defer></script>
     <script src="js/weather-api.js" defer></script>
     <script src="weathersite.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,45 +28,29 @@
     />
   </head>
   <body>
-    <header>
-      <div class="header-top">
-        <h1 class="header-top_heading">Kålltorpsbladet</h1>
-        <p class="header-top_text">Nära naturen. Nära Varandra</p>
-      </div>
-      <nav class="header-middle">
-        <a class="header-middle_category" href="#">Aktuellt</a>
-        <a class="header-middle_category" href="#">Nyheter</a>
-        <a class="header-middle_category" href="#">Evenemang</a>
-        <a class="header-middle_category" href="#">Äta & dricka</a>
-        <a class="header-middle_category" href="#">Veckans Kålltorp</a>
-        <a class="header-middle_category" href="#">Blåljus</a>
-        <a class="header-middle_category" href="#">Bygg och planer</a>
-        <img src="images/mobilemenu.svg" alt="mobileMenu" />
-      </nav>
-    </header>
-
+    <div class="header"></div>
     <main>
-      <div class="main-right">
+      <div class="weatherpage-main">
         <h2>Vädret i Kålltorp</h2>
-        <section class="main-right-weather">
-          <div class="weather-content_site">
-            <div class="weather-current">
-              <p class="weather-current_hour"></p>
-              <div class="weather-current_tempicon">
-                <p class="weather-current_temperature"></p>
-                <img class="weather-current_icon" alt="" />
-              </div>
-              <p class="weather-current_description"></p>
-            </div>
-            <div class="weather-time-section">
-              <template class="weather-template">
-                <p class="weather-time_hour"></p>
-                <img class="weather-time_icon" alt="" />
-                <p class="weather-time_temperature"></p>
-                <p class="weather-time_description"></p>
-              </template>
-            </div>
+        <section class="weatherpage-current">
+          <p class="weatherpage-current_now"></p>
+          <div class="weatherpage-current_tempicon">
+            <p class="weatherpage-current_temperature"></p>
+            <img class="weatherpage-current_icon" alt="" />
           </div>
+          <p class="weatherpage-current_description"></p>
+        </section>
+
+        <section class="weatherpage-all">
+          <template class="weatherpage-template">
+            <div class="weatherpage-row">
+              <p class="weatherpage-hour"></p>
+              <img class="weatherpage_icon" alt="" />
+              <p class="weatherpage_temperature"></p>
+              <p class="weatherpage_description"></p>
+              <p class="weatherpage_precipitation"></p>
+            </div>
+          </template>
         </section>
       </div>
     </main>
