@@ -24,6 +24,7 @@
 
 .weather-current h2 {
   font-family: var(--font-heading-playfair);
+  font-size: 24px;
   margin-left: 7px;
 }
 

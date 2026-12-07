@@ -14,8 +14,9 @@ async function weatherPage() {
 
   /*rest of the days weatherdata*/
 
-  const weatherContainer = document.querySelector("weatherpage-forecast");
+  const weatherContainer = document.querySelector(".weatherpage-forecast");
   const weatherTemplate = document.querySelector(".weatherpage-template");
+  const weatherDate = document.querySelector(".weatherpage-date");
 
   const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
 
@@ -24,6 +25,20 @@ async function weatherPage() {
     row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
     weatherContainer.appendChild(row);
   }
+  /*next/previousday weatherdata*/
+  const next = document.querySelector(".weatherpage-next");
+  const current = document.querySelector(".weatherpage-current");
+
+  next.addEventListener("click", () => {
+    weatherContainer.innerHTML = "";
+    weatherDate.textContent = "Imorgon";
+    current.style.display = "none";
+    for (let i = 24; i < 48; i++) {
+      const row = weatherTemplate.content.cloneNode(true);
+      row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
+      weatherContainer.appendChild(row);
+    }
+  });
 }
 
 weatherPage();
