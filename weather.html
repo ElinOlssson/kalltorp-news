@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/import.css" />
+    <script src="js/header.js" defer></script>
+    <script src="js/weather-api.js" defer></script>
+    <script src="weathersite.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="header"></div>
+    <main>
+      <div class="weatherpage-main">
+        <h2>Vädret i Kålltorp</h2>
+        <section class="weatherpage-current">
+          <p class="weatherpage-current_now"></p>
+          <div class="weatherpage-current_tempicon">
+            <p class="weatherpage-current_temperature"></p>
+            <img class="weatherpage-current_icon" alt="" />
+          </div>
+          <p class="weatherpage-current_description"></p>
+        </section>
+
+        <section class="weatherpage-all">
+          <template class="weatherpage-template">
+            <div class="weatherpage-row">
+              <p class="weatherpage-hour"></p>
+              <img class="weatherpage_icon" alt="" />
+              <p class="weatherpage_temperature"></p>
+              <p class="weatherpage_description"></p>
+              <p class="weatherpage_precipitation"></p>
+            </div>
+          </template>
+        </section>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

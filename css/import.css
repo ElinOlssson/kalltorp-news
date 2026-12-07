@@ -1,5 +1,11 @@
-@import url("variables.css");
-@import url("global.css");
-@import url("header.css");
-@import url("hero.css");
-@import url("newsArticle.css");
+/* Shared */
+@import url("shared/variables.css");
+@import url("shared/header.css");
+
+/* Mainpage */
+@import url("mainpage/hero.css");
+@import url("mainpage/articles-mainpage.css");
+@import url("mainpage/weather-mainpage.css");
+
+/* Weather page */
+@import url("weather/weather-page.css");

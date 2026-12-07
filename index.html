@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="css/import.css" />
-    <script src="script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,25 +23,13 @@
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap"
       rel="stylesheet"
     />
+    <script src="js/header.js" defer></script>
+    <script src="js/article.js" defer></script>
+    <script src="js/weather-api.js" defer></script>
+    <script src="js/weather-mainpage.js" defer></script>
   </head>
   <body>
-    <header>
-      <div class="header-top">
-        <h1 class="header-top_heading">Kålltorpsbladet</h1>
-        <p class="header-top_text">Nära naturen. Nära Varandra</p>
-      </div>
-      <nav class="header-middle">
-        <a class="header-middle_category" href="#">Aktuellt</a>
-        <a class="header-middle_category" href="#">Nyheter</a>
-        <a class="header-middle_category" href="#">Evenemang</a>
-        <a class="header-middle_category" href="#">Äta & dricka</a>
-        <a class="header-middle_category" href="#">Veckans Kålltorp</a>
-        <a class="header-middle_category" href="#">Blåljus</a>
-        <a class="header-middle_category" href="#">Bygg och planer</a>
-        <img src="images/mobilemenu.svg" alt="mobileMenu" />
-      </nav>
-    </header>
-
+    <div class="header"></div>
     <main>
       <div class="main-section">
         <div class="main-left">
@@ -86,20 +73,50 @@
         </div>
         <div class="main-right">
           <section class="main-right-weather">
-            <h2></h2>
-          </section>
-          <section class="main-right-traffic">
-            <h2></h2>
-          </section>
-          <section class="main-right-police">
-            <div class="police-top">
-              <h2>Blåljus i närområdet</h2>
+            <div class="weather-content">
+              <div class="weather-current">
+                <h2>Vädret i Kålltorp</h2>
+                <p class="weather-current_hour"></p>
+                <div class="weather-current_tempicon">
+                  <p class="weather-current_temperature"></p>
+                  <img class="weather-current_icon" alt="" />
+                </div>
+                <p class="weather-current_description"></p>
+              </div>
+              <div class="weather-time-section">
+                <div class="weather-time">
+                  <p class="weather-time_hour"></p>
+                  <img class="weather-time_icon" alt="" />
+                  <p class="weather-time_temperature"></p>
+                  <p class="weather-time_description"></p>
+                </div>
+                <div class="weather-time">
+                  <p class="weather-time_hour"></p>
+                  <img class="weather-time_icon" alt="" />
+                  <p class="weather-time_temperature"></p>
+                  <p class="weather-time_description"></p>
+                </div>
+                <div class="weather-time">
+                  <p class="weather-time_hour"></p>
+                  <img class="weather-time_icon" alt="" />
+                  <p class="weather-time_temperature"></p>
+                  <p class="weather-time_description"></p>
+                </div>
+              </div>
             </div>
           </section>
-          <section class="main-right-construction">
-            <h2></h2>
-          </section>
         </div>
+        <section class="main-right-traffic">
+          <h2></h2>
+        </section>
+        <section class="main-right-police">
+          <div class="police-top">
+            <h2>Blåljus i närområdet</h2>
+          </div>
+        </section>
+        <section class="main-right-construction">
+          <h2></h2>
+        </section>
       </div>
       <div class="happenings">
         <h2>På gång i Kålltorp</h2>

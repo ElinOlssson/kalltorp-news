@@ -26,5 +26,3 @@ async function getArticles() {
 }
 
 getArticles();
-
-
