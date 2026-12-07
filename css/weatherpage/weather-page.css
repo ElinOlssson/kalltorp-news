@@ -1,0 +1,22 @@
+
+.weatherpage-current {
+  display: block;
+  max-width: auto;
+  height: 200px;
+  background-color: rgb(219, 226, 223);
+  margin-right: 25px;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+.weatherpage-current_icon {
+  display: block;
+  width: 80px;
+  height: 80px;
+}
+
+.weatherpage-current_tempicon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
