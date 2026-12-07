@@ -76,10 +76,10 @@ async function getWeatherData() {
 
   temperatures.forEach((temperature, index) => {
     if (index === 0) {
-      temperature.textContent = data.current.temperature_2m + "°C";
+      temperature.textContent = Math.round(data.current.temperature_2m) + "°";
     } else {
       temperature.textContent =
-        data.hourly.temperature_2m[startIndex + index - 1] + "°C";
+        Math.round(data.hourly.temperature_2m[startIndex + index - 1]) + "°";
     }
   });
 
