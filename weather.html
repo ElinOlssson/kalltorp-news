@@ -33,14 +33,29 @@
         </div>
         <section class="weatherpage-current">
           <p class="weatherpage-current_now"></p>
-          <div class="weatherpage-current_tempicon">
-            <p class="weatherpage-current_temperature"></p>
-            <img class="weatherpage-current_icon" alt="" />
+
+          <div class="current-container">
+            <div class="weatherpage-current_tempicon">
+              <img class="weatherpage-current_icon" alt="" />
+
+              <div class="weather-current-info">
+                <p class="weatherpage-current_description"></p>
+                <p class="weatherpage-current_temperature"></p>
+              </div>
+            </div>
+
+            <div class="weather-current-second">
+              <div class="weather-current-detail">
+                <p class="weather-current-label">Nederbörd</p>
+                <p class="weatherpage-current_precipitation"></p>
+              </div>
+
+              <div class="weather-current-detail">
+                <p class="weather-current-label">Vind</p>
+                <p class="weatherpage-current_wind_speed"></p>
+              </div>
+            </div>
           </div>
-          <p class="weatherpage-current_description"></p>
-          <p class="weatherpage-current_precipitation"></p>
-          <p class="weatherpage-current_precipitation_probability"></p>
-          <p class="weatherpage-current_wind_speed"></p>
         </section>
 
         <section class="weatherpage-all">
@@ -51,7 +66,6 @@
               <p class="weatherpage_temperature"></p>
               <p class="weatherpage_description"></p>
               <p class="weatherpage_precipitation"></p>
-              <p class="weatherpage_precipitation_probability"></p>
               <p class="weatherpage_wind_speed"></p>
             </div>
           </template>
