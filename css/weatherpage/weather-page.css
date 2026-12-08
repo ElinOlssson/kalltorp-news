@@ -129,6 +129,11 @@
   border-bottom: 1px solid #c5c0b7;
 }
 
+#bottom-buttons {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
 @media screen and (min-width: 1024px) {
   .weatherpage-main {
     max-width: 1200px;
