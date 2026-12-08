@@ -88,7 +88,7 @@
 
 .weatherpage-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   align-items: center;
   justify-items: center;
   border-bottom: 1px solid #e2ddd4;
@@ -102,11 +102,11 @@
 
 .weatherpage-labels {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   justify-items: center;
   align-items: center;
   font-family: var(--font-body-inter);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
   color: #4d5c56;
   padding: 15px 0;
@@ -129,5 +129,8 @@
     align-items: center;
     justify-content: center;
     gap: 280px;
+  }
+  .weatherpage-labels {
+    font-size: 14px;
   }
 }

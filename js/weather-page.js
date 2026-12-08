@@ -47,6 +47,8 @@ async function weatherPage() {
       row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
       row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
       row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
+      row.querySelector(".weatherpage_precipitation").textContent = data.hourly.precipitation[i] + "mm";
+      row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
       weatherContainer.appendChild(row);
     }
   }
