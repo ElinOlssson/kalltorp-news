@@ -47,3 +47,15 @@
   align-items: center;
   gap: 10px;
 }
+
+.weatherpage-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  justify-items: center;
+}
+
+.weatherpage_icon {
+  width: 50px;
+  height: auto;
+}
