@@ -22,7 +22,7 @@ async function weatherPage() {
 
   function weatherToday() {
     weatherContainer.innerHTML = "";
-    weatherDate.textContent = "Idag";
+    weatherDate.textContent = "Idag, " + new Date(data.hourly.time[0]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
     previous.forEach((button) => {
       button.disabled = true;
     });
@@ -39,7 +39,6 @@ async function weatherPage() {
     currentWind.textContent = Math.round(data.current.wind_speed_10m) + "m/s";
     currentPrecipitation.textContent = data.current.precipitation + "mm";
 
-
     const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
     for (let i = nextHourIndex; i < 24; i++) {
       const row = weatherTemplate.content.cloneNode(true);
@@ -55,7 +54,7 @@ async function weatherPage() {
 
   function weatherTomorrow() {
     weatherContainer.innerHTML = "";
-    weatherDate.textContent = "Imorgon";
+    weatherDate.textContent = "Imorgon, " + new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
     current.style.display = "none";
     previous.forEach((button) => {
       button.disabled = false;
@@ -70,6 +69,8 @@ async function weatherPage() {
       row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
       row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
       row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
+      row.querySelector(".weatherpage_precipitation").textContent = data.hourly.precipitation[i] + "mm";
+      row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
       weatherContainer.appendChild(row);
     }
   }
