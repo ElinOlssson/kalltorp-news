@@ -18,7 +18,7 @@
   justify-content: center;
   align-items: center;
   height: 150px;
-  background-color: rgb(219, 226, 223);
+  background-color: #dbe2df;
   margin: 30px 20px;
   border-radius: 10px;
 }
@@ -53,9 +53,11 @@
   grid-template-columns: repeat(4, 1fr);
   align-items: center;
   justify-items: center;
+  border-bottom: 1px solid #e2ddd4;
 }
 
 .weatherpage_icon {
   width: 50px;
   height: auto;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
 }
