@@ -86,12 +86,28 @@
   font-weight: 600;
 }
 
+.weatherpage_description {
+  display: none;
+}
+
 .weatherpage-row {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: center;
   justify-items: center;
   border-bottom: 1px solid #e2ddd4;
+}
+
+.weatherpage-label-description {
+  display: none;
+}
+
+.weatherpage-label-windmobile {
+  display: block;
+}
+
+.weatherpage-label-winddesk {
+  display: none;
 }
 
 .weatherpage_icon {
@@ -102,7 +118,7 @@
 
 .weatherpage-labels {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   justify-items: center;
   align-items: center;
   font-family: var(--font-body-inter);
@@ -121,6 +137,30 @@
 
   .weather-current-second {
     gap: 40px;
+  }
+
+  .weatherpage_description {
+    display: block;
+  }
+
+  .weatherpage-row {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .weatherpage-labels {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .weatherpage-label-description {
+    display: block;
+  }
+
+  .weatherpage-label-windmobile {
+    display: none;
+  }
+
+  .weatherpage-label-winddesk {
+    display: block;
   }
 
   .current-container {
