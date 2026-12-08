@@ -7,6 +7,9 @@ async function weatherPage() {
   const currentTemperature = document.querySelector(".weatherpage-current_temperature");
   const currentIcon = document.querySelector(".weatherpage-current_icon");
   const currentDescription = document.querySelector(".weatherpage-current_description");
+  const currentPrecipitation = document.querySelector(".weatherpage-current_precipitation");
+  const currentProbability = document.querySelector(".weatherpage-current_precipitation_probability");
+  const currentWind = document.querySelector(".weatherpage-current_wind_speed");
 
   /*rest of the days weatherdata*/
   const weatherContainer = document.querySelector(".weatherpage-forecast");
@@ -34,6 +37,8 @@ async function weatherPage() {
     currentTemperature.textContent = Math.round(data.current.temperature_2m) + "°";
     currentIcon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
     currentDescription.textContent = weatherDescriptions[data.current.weather_code];
+    currentWind.textContent = Math.round(data.current.wind_speed_10m) + "m/s";
+
 
     const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
     for (let i = nextHourIndex; i < 24; i++) {
