@@ -13,19 +13,33 @@
 }
 
 .weatherpage-current {
-  display: block;
-  max-width: auto;
-  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 150px;
   background-color: rgb(219, 226, 223);
-  margin-right: 25px;
-  margin-top: 30px;
+  margin: 30px 20px;
   border-radius: 10px;
+}
+
+
+.weatherpage-current_now {
+  font-family: var(--font-body-inter);
 }
 
 .weatherpage-current_icon {
   display: block;
   width: 80px;
   height: 80px;
+}
+
+.weatherpage-current_temperature {
+  font-size: 46px;
+}
+
+.weatherpage-current_description {
+  font-family: var(--font-body-inter);
 }
 
 .weatherpage-current_tempicon {

@@ -1,5 +1,6 @@
 async function weatherPage() {
   const data = await getWeatherData();
+  console.log(data);
 
   /*current section*/
   const currentNow = document.querySelector(".weatherpage-current_now");
@@ -33,6 +34,10 @@ async function weatherPage() {
     for (let i = nextHourIndex; i < 24; i++) {
       const row = weatherTemplate.content.cloneNode(true);
       row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
+      row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
+
+      row.querySelector(".weatherpage_temperature").textContent = data.hourly.temperature_2m[i] + "°";
+      row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
       weatherContainer.appendChild(row);
     }
   }

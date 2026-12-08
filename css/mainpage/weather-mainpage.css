@@ -36,7 +36,7 @@
 }
 
 .weather-current_icon {
-  max-width: 160px;
+  max-width: 120px;
   max-height: auto;
   margin-left: -20px;
 }
@@ -45,9 +45,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: -40px;
+  margin-top: -20px;
   margin-left: 10px;
-  gap: 0;
+  gap: 10px;
 }
 
 .weather-current_temperature {
@@ -56,7 +56,7 @@
 
 .weather-current_description {
   text-align: center;
-  margin: -40px auto 0px auto;
+  margin: -20px auto 0px auto;
   font-family: var(--font-body-inter);
   font-size: 20px;
   transform: translateX(-15px);
