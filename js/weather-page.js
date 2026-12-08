@@ -7,38 +7,50 @@ async function weatherPage() {
   const currentIcon = document.querySelector(".weatherpage-current_icon");
   const currentDescription = document.querySelector(".weatherpage-current_description");
 
-  currentNow.textContent = "Just nu";
-  currentTemperature.textContent = Math.round(data.current.temperature_2m) + "°";
-  currentIcon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
-  currentDescription.textContent = weatherDescriptions[data.current.weather_code];
-
   /*rest of the days weatherdata*/
-
   const weatherContainer = document.querySelector(".weatherpage-forecast");
   const weatherTemplate = document.querySelector(".weatherpage-template");
   const weatherDate = document.querySelector(".weatherpage-date");
 
-  const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
-
-  for (let i = nextHourIndex; i < 24; i++) {
-    const row = weatherTemplate.content.cloneNode(true);
-    row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
-    weatherContainer.appendChild(row);
-  }
   /*next/previousday weatherdata*/
   const next = document.querySelector(".weatherpage-next");
   const current = document.querySelector(".weatherpage-current");
+  const previous = document.querySelector(".weatherpage-previous");
+
+  function weatherToday() {
+    weatherContainer.innerHTML = "";
+    weatherDate.textContent = "Idag";
+    previous.disabled = true;
+    next.disabled = false;
+    current.style.display = "";
+
+    currentNow.textContent = "Just nu";
+    currentTemperature.textContent = Math.round(data.current.temperature_2m) + "°";
+    currentIcon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
+    currentDescription.textContent = weatherDescriptions[data.current.weather_code];
+
+    const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
+    for (let i = nextHourIndex; i < 24; i++) {
+      const row = weatherTemplate.content.cloneNode(true);
+      row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
+      weatherContainer.appendChild(row);
+    }
+  }
+
+  previous.addEventListener("click", weatherToday);
 
   next.addEventListener("click", () => {
     weatherContainer.innerHTML = "";
     weatherDate.textContent = "Imorgon";
     current.style.display = "none";
+    previous.disabled = false;
+    next.disabled = true;
     for (let i = 24; i < 48; i++) {
       const row = weatherTemplate.content.cloneNode(true);
       row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
       weatherContainer.appendChild(row);
     }
   });
+  weatherToday();
 }
-
 weatherPage();
