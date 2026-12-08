@@ -15,14 +15,6 @@
   font-weight: 500;
 }
 
-.header-top_text {
-  display: flex;
-  justify-content: center;
-  font-family: var(--font-heading-playfair);
-  font-size: 14px;
-  font-weight: 400;
-}
-
 .header-middle {
   display: flex;
   justify-content: flex-end;
@@ -50,12 +42,6 @@
 @media screen and (min-width: 1024px) {
   .header-top_heading {
     font-size: 64px;
-  }
-
-  .header-top_text {
-    display: flex;
-    justify-content: center;
-    font-size: 18px;
   }
 
   .header-middle {

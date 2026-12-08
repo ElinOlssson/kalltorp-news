@@ -7,19 +7,13 @@
     <link rel="stylesheet" href="css/import.css" />
     <script src="js/header.js" defer></script>
     <script src="js/weather-api.js" defer></script>
-    <script src="weathersite.js" defer></script>
+    <script src="js/weather-page.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,15 +24,38 @@
   <body>
     <div class="header"></div>
     <main>
+      <h2 class="weatherpage-h2">Kålltorp Väder</h2>
       <div class="weatherpage-main">
-        <h2>Vädret i Kålltorp</h2>
+        <div class="weatherpage-navigation">
+          <button class="weatherpage-previous">←</button>
+          <h3 class="weatherpage-date">IDAG</h3>
+          <button class="weatherpage-next">→</button>
+        </div>
         <section class="weatherpage-current">
           <p class="weatherpage-current_now"></p>
-          <div class="weatherpage-current_tempicon">
-            <p class="weatherpage-current_temperature"></p>
-            <img class="weatherpage-current_icon" alt="" />
+
+          <div class="current-container">
+            <div class="weatherpage-current_tempicon">
+              <img class="weatherpage-current_icon" alt="" />
+
+              <div class="weather-current-info">
+                <p class="weatherpage-current_description"></p>
+                <p class="weatherpage-current_temperature"></p>
+              </div>
+            </div>
+
+            <div class="weather-current-second">
+              <div class="weather-current-detail">
+                <p class="weather-current-label">Nederbörd</p>
+                <p class="weatherpage-current_precipitation"></p>
+              </div>
+
+              <div class="weather-current-detail">
+                <p class="weather-current-label">Vind</p>
+                <p class="weatherpage-current_wind_speed"></p>
+              </div>
+            </div>
           </div>
-          <p class="weatherpage-current_description"></p>
         </section>
 
         <section class="weatherpage-all">
@@ -49,8 +66,25 @@
               <p class="weatherpage_temperature"></p>
               <p class="weatherpage_description"></p>
               <p class="weatherpage_precipitation"></p>
+              <p class="weatherpage_wind_speed"></p>
             </div>
           </template>
+          <div class="weatherpage-labels">
+            <p>Tid</p>
+            <p>Väder</p>
+            <p>Temperatur</p>
+            <p class="weatherpage-label-description">Beskrivning</p>
+            <p>Nederbörd</p>
+            <p class="weatherpage-label-windmobile">Vind</p>
+            <p class="weatherpage-label-winddesk">Vindhastighet</p>
+          </div>
+
+          <div class="weatherpage-forecast"></div>
+          <div class="weatherpage-forecast"></div>
+          <div class="weatherpage-navigation" id="bottom-buttons">
+            <button class="weatherpage-previous">←</button>
+            <button class="weatherpage-next">→</button>
+          </div>
         </section>
       </div>
     </main>

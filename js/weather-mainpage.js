@@ -1,9 +1,7 @@
 async function getWeatherMainpage() {
   const data = await getWeatherData();
 
-  const temperatures = document.querySelectorAll(
-    ".weather-current_temperature, .weather-time_temperature",
-  );
+  const temperatures = document.querySelectorAll(".weather-current_temperature, .weather-time_temperature");
 
   const startIndex = data.hourly.time.findIndex((time) => {
     return time > data.current.time;
@@ -13,14 +11,11 @@ async function getWeatherMainpage() {
     if (index === 0) {
       temperature.textContent = Math.round(data.current.temperature_2m) + "°";
     } else {
-      temperature.textContent =
-        Math.round(data.hourly.temperature_2m[startIndex + index - 1]) + "°";
+      temperature.textContent = Math.round(data.hourly.temperature_2m[startIndex + index - 1]) + "°";
     }
   });
 
-  const hours = document.querySelectorAll(
-    ".weather-current_hour, .weather-time_hour",
-  );
+  const hours = document.querySelectorAll(".weather-current_hour, .weather-time_hour");
 
   hours.forEach((hour, index) => {
     if (index === 0) {
@@ -32,15 +27,11 @@ async function getWeatherMainpage() {
   console.log(temperatures.length);
   console.log(hours.length);
 
-  const icons = document.querySelectorAll(
-    ".weather-current_icon, .weather-time_icon",
-  );
+  const icons = document.querySelectorAll(".weather-current_icon, .weather-time_icon");
 
   icons.forEach((icon, index) => {
     if (index === 0) {
-      icon.src =
-        "images/weather/" +
-        weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
+      icon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
     } else {
       icon.src =
         "images/weather/" +

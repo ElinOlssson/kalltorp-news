@@ -1,60 +1,89 @@
+async function weatherPage() {
+  const data = await getWeatherData();
+  console.log(data);
 
-function weatherPage() {
+  /*current section*/
+  const currentNow = document.querySelector(".weatherpage-current_now");
+  const currentTemperature = document.querySelector(".weatherpage-current_temperature");
+  const currentIcon = document.querySelector(".weatherpage-current_icon");
+  const currentDescription = document.querySelector(".weatherpage-current_description");
+  const currentPrecipitation = document.querySelector(".weatherpage-current_precipitation");
+  const currentWind = document.querySelector(".weatherpage-current_wind_speed");
 
+  /*rest of the days weatherdata*/
+  const weatherContainer = document.querySelector(".weatherpage-forecast");
+  const weatherTemplate = document.querySelector(".weatherpage-template");
+  const weatherDate = document.querySelector(".weatherpage-date");
 
+  /*next/previousday weatherdata*/
+  const next = document.querySelectorAll(".weatherpage-next");
+  const current = document.querySelector(".weatherpage-current");
+  const previous = document.querySelectorAll(".weatherpage-previous");
 
-  const temperatures = document.querySelectorAll(
-    ".weather-current_temperature, .weather-time_temperature",
-  );
+  function weatherToday() {
+    weatherContainer.innerHTML = "";
+    weatherDate.textContent = "Idag, " + new Date(data.hourly.time[0]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
+    previous.forEach((button) => {
+      button.disabled = true;
+    });
+    next.forEach((button) => {
+      button.disabled = false;
+    });
 
-  const startIndex = data.hourly.time.findIndex((time) => {
-    return time > data.current.time;
-  });
+    current.style.display = "";
 
-  temperatures.forEach((temperature, index) => {
-    if (index === 0) {
-      temperature.textContent = Math.round(data.current.temperature_2m) + "°";
-    } else {
-      temperature.textContent =
-        Math.round(data.hourly.temperature_2m[startIndex + index - 1]) + "°";
+    currentNow.textContent = "Just nu";
+    currentTemperature.textContent = Math.round(data.current.temperature_2m) + "°";
+    currentIcon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
+    currentDescription.textContent = weatherDescriptions[data.current.weather_code];
+    currentWind.textContent = Math.round(data.current.wind_speed_10m) + "m/s";
+    currentPrecipitation.textContent = data.current.precipitation + "mm";
+
+    const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
+    for (let i = nextHourIndex; i < 24; i++) {
+      const row = weatherTemplate.content.cloneNode(true);
+      row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
+      row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
+      row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
+      row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
+      row.querySelector(".weatherpage_precipitation").textContent = data.hourly.precipitation[i] + "mm";
+      row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
+      weatherContainer.appendChild(row);
     }
-  });
+  }
 
-  const hours = document.querySelectorAll(
-    ".weather-current_hour, .weather-time_hour",
-  );
+  function weatherTomorrow() {
+    weatherContainer.innerHTML = "";
+    weatherDate.textContent = "Imorgon, " + new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
+    current.style.display = "none";
+    previous.forEach((button) => {
+      button.disabled = false;
+    });
+    next.forEach((button) => {
+      button.disabled = true;
+    });
 
-  hours.forEach((hour, index) => {
-    if (index === 0) {
-      hour.textContent = "Just nu";
-    } else {
-      hour.textContent = data.hourly.time[startIndex + index - 1].slice(11, 16);
+    for (let i = 24; i < 48; i++) {
+      const row = weatherTemplate.content.cloneNode(true);
+      row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
+      row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
+      row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
+      row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
+      row.querySelector(".weatherpage_precipitation").textContent = data.hourly.precipitation[i] + "mm";
+      row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
+      weatherContainer.appendChild(row);
     }
-  });
-  console.log(temperatures.length);
-  console.log(hours.length);
+  }
 
-  const icons = document.querySelectorAll(
-    ".weather-current_icon, .weather-time_icon",
-  );
-
-  icons.forEach((icon, index) => {
-    if (index === 0) {
-      icon.src =
-        "images/weather/" +
-        weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
-    } else {
-      icon.src =
-        "images/weather/" +
-        weatherIconDayOrNight(
-          data.hourly.weather_code[startIndex + index - 1],
-          data.hourly.is_day[startIndex + index - 1],
-        );
-    }
+  previous.forEach((button) => {
+    button.addEventListener("click", weatherToday);
   });
 
-  const description = document.querySelector(".weather-current_description");
-  description.textContent = weatherDescriptions[data.current.weather_code];
+  next.forEach((button) => {
+    button.addEventListener("click", weatherTomorrow);
+  });
+
+  weatherToday();
 }
 
 weatherPage();

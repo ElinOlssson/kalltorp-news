@@ -1,0 +1,181 @@
+.weatherpage-h2 {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-family: var(--font-heading-playfair);
+  font-size: 24px;
+}
+
+.weatherpage-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.weatherpage-current {
+  background-color: #dbe2df;
+  border-radius: 12px;
+  margin: 30px 20px;
+  padding: 20px;
+  font-family: var(--font-body-inter);
+}
+
+.weatherpage-current_now {
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #4d5c56;
+  margin-bottom: 15px;
+}
+
+.current-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.weatherpage-current_tempicon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-20px);
+}
+
+.weatherpage-current_icon {
+  width: 80px;
+  height: 80px;
+}
+
+.weather-current-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+.weatherpage-current_description {
+  font-size: 16px;
+}
+
+.weatherpage-current_temperature {
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.weather-current-second {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.weather-current-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weather-current-label {
+  font-size: 16px;
+  color: #4d5c56;
+}
+
+.weatherpage-current_precipitation,
+.weatherpage-current_wind_speed {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.weatherpage_description {
+  display: none;
+}
+
+.weatherpage-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  justify-items: center;
+  border-bottom: 1px solid #e2ddd4;
+}
+
+.weatherpage-label-description {
+  display: none;
+}
+
+.weatherpage-label-windmobile {
+  display: block;
+}
+
+.weatherpage-label-winddesk {
+  display: none;
+}
+
+.weatherpage_icon {
+  width: 50px;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+.weatherpage-labels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-items: center;
+  align-items: center;
+  font-family: var(--font-body-inter);
+  font-size: 12px;
+  font-weight: 500;
+  color: #4d5c56;
+  padding: 15px 0;
+  border-bottom: 1px solid #c5c0b7;
+}
+
+#bottom-buttons {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+@media screen and (min-width: 1024px) {
+  .weatherpage-main {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .weather-current-second {
+    gap: 40px;
+  }
+
+  .weatherpage_description {
+    display: block;
+  }
+
+  .weatherpage-row {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .weatherpage-labels {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .weatherpage-label-description {
+    display: block;
+  }
+
+  .weatherpage-label-windmobile {
+    display: none;
+  }
+
+  .weatherpage-label-winddesk {
+    display: block;
+  }
+
+  .current-container {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    gap: 280px;
+  }
+  .weatherpage-labels {
+    font-size: 14px;
+  }
+}
