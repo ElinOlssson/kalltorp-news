@@ -40,9 +40,7 @@ async function weatherPage() {
       const row = weatherTemplate.content.cloneNode(true);
       row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
       row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
-      console.log(data.hourly.time[i], data.hourly.weather_code[i], data.hourly.is_day[i]);
-
-      row.querySelector(".weatherpage_temperature").textContent = data.hourly.temperature_2m[i] + "°";
+      row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
       row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
       weatherContainer.appendChild(row);
     }
@@ -63,7 +61,7 @@ async function weatherPage() {
       const row = weatherTemplate.content.cloneNode(true);
       row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
       row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
-      row.querySelector(".weatherpage_temperature").textContent = data.hourly.temperature_2m[i] + "°";
+      row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
       row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
       weatherContainer.appendChild(row);
     }
