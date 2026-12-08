@@ -100,6 +100,19 @@
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
 }
 
+.weatherpage-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  align-items: center;
+  font-family: var(--font-body-inter);
+  font-size: 14px;
+  font-weight: 500;
+  color: #4d5c56;
+  padding: 15px 0;
+  border-bottom: 1px solid #c5c0b7;
+}
+
 @media screen and (min-width: 1024px) {
   .weatherpage-main {
     max-width: 1200px;
