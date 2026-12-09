@@ -3,7 +3,24 @@
   margin-top: 20px;
   margin-right: 25px;
   border-radius: 10px;
-  height: 200px;
+  height: auto;
   padding-top: 20px;
   padding-left: 20px;
+}
+
+.traffic-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 20px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.traffic-line[data-line="1"] {
+  border-color: #003c5c;
 }

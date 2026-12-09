@@ -22,6 +22,7 @@
     <script src="js/weather-api.js" defer></script>
     <script src="js/traffic-api.js" defer></script>
     <script src="js/weather-mainpage.js" defer></script>
+    <script src="js/traffic-page.js" defer></script>
   </head>
   <body>
     <div class="header"></div>
@@ -96,11 +97,13 @@
             <h2>Trafikläget</h2>
             <p>Spårvagnar i närområdet</p>
             <div class="traffic-container"></div>
-            <template>
+            <template class="traffic-template">
               <div class="traffic-row">
                 <span class="traffic-line"></span>
                 <p class="traffic-status"></p>
-                <img class="traffic-icon" src="" alt="" />
+                <p class="traffic-startTime"></p>
+                <p class="traffic-endTime"></p>
+                <img class="traffic-icon" src="#" alt="" />
               </div>
             </template>
             <a href="traffic.html">Visa alla trafikstörningar</a>
@@ -119,7 +122,7 @@
           <a href="#">Fler evenemang </a>
           <div class="happenings-cards"></div>
         </div>
-        </div>
+      </div>
     </main>
     <footer></footer>
   </body>
