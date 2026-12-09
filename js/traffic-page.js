@@ -6,11 +6,11 @@ const lineStyles = {
 };
 
 const lineTypes = {
-    1: "images/traffic/tram-front.svg",
-    3: "images/traffic/tram-front.svg",
-    5: "images/traffic/tram-front.svg",
-    17: "images/traffic/bus.svg",
-}
+  1: "images/traffic/tram-front.svg",
+  3: "images/traffic/tram-front.svg",
+  5: "images/traffic/tram-front.svg",
+  17: "images/traffic/bus.svg",
+};
 
 async function getTrafficPage() {
   const data = await getTraffic();
@@ -19,20 +19,61 @@ async function getTrafficPage() {
   const trafficContainer = document.querySelector(".traffic-container");
   const trafficTemplate = document.querySelector(".traffic-template");
 
-  for (const [line, faults] of Object.entries(data)) {
-    for (const fault of faults) {
-      const row = trafficTemplate.content.cloneNode(true);
-      row.querySelector(".traffic-status").textContent = fault.severity;
-      row.querySelector(".traffic-startTime").textContent = fault.startTime;
-      row.querySelector(".traffic-endTime").textContent = fault.endTime;
-      row.querySelector(".traffic-icon").src = lineTypes[line];
-      const trafficLine = row.querySelector(".traffic-line");
+  const realTime = new Date();
+
+  const displayedDisruptions = [];
+  const allDisruptions = [];
+
+  for (const [line, disruptions] of Object.entries(data)) {
+    for (const disruption of disruptions) {
+      const endTime = new Date(disruption.endTime);
+
+      if (endTime <= realTime) {
+        continue;
+      }
+
+      if (displayedDisruptions.includes(disruption.situationNumber)) {
+        const existingDisruption = allDisruptions.find((item) => item.disruption.situationNumber === disruption.situationNumber);
+
+        existingDisruption.lines.push(line);
+
+        continue;
+      }
+
+      displayedDisruptions.push(disruption.situationNumber);
+      allDisruptions.push({ lines: [line], disruption: disruption });
+    }
+  }
+
+  allDisruptions.sort((a, b) => {
+    let earliestFirst = new Date(a.disruption.startTime) - new Date(b.disruption.startTime);
+    return earliestFirst;
+  });
+
+  for (const { lines, disruption } of allDisruptions) {
+    const row = trafficTemplate.content.cloneNode(true);
+    row.querySelector(".traffic-status").textContent = disruption.severity;
+    row.querySelector(".traffic-startTime").textContent = disruption.startTime;
+    row.querySelector(".traffic-endTime").textContent = disruption.endTime;
+    const trafficLines = row.querySelector(".traffic-lines");
+
+    for (const line of lines) {
+      const trafficLine = document.createElement("span");
+      trafficLine.classList.add(".traffic-line");
+
       trafficLine.textContent = line;
       trafficLine.style.backgroundColor = lineStyles[line].background;
       trafficLine.style.color = lineStyles[line].color;
-      trafficContainer.appendChild(row);
+
+      const trafficIcon = document.createElement("img");
+
+      trafficIcon.classList.add(".traffic-icon");
+      trafficIcon.src = lineTypes[line];
+      trafficIcon.alt = line === "17" ? "Buss" : "Spårvagn";
+      trafficLines.appendChild(trafficIcon);
+      trafficLines.appendChild(trafficLine);
     }
+    trafficContainer.appendChild(row);
   }
 }
-
 getTrafficPage();
