@@ -7,16 +7,10 @@
     <link rel="stylesheet" href="css/import.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +18,7 @@
       rel="stylesheet"
     />
     <script src="js/header.js" defer></script>
-    <script src="js/article.js" defer></script>
+    <script src="js/article-mainpage.js" defer></script>
     <script src="js/weather-api.js" defer></script>
     <script src="js/traffic-api.js" defer></script>
     <script src="js/weather-mainpage.js" defer></script>
@@ -35,20 +29,12 @@
       <div class="main-section">
         <div class="main-left">
           <section class="hero-content">
-            <img
-              src="https://www.mikaelsvensson.com/photo/wp-content/uploads/2017/09/170901008.jpg"
-              alt="hero_image"
-            />
+            <img src="https://www.mikaelsvensson.com/photo/wp-content/uploads/2017/09/170901008.jpg" alt="hero_image" />
             <div class="hero-content-text">
               <p class="hero-content-text_title">Natur &amp; friluftsliv</p>
               <h2>Delsjön - en livslång favorit.</h2>
-              <p class="hero-content-text_p">
-                Promenad, bad eller en stund i stillhet. Vi guidar till de bästa
-                platserna runt Delsjön.
-              </p>
-              <button href="delsjon.html" class="hero-link">
-                Läs guiden →
-              </button>
+              <p class="hero-content-text_p">Promenad, bad eller en stund i stillhet. Vi guidar till de bästa platserna runt Delsjön.</p>
+              <button href="delsjon.html" class="hero-link">Läs guiden →</button>
             </div>
           </section>
 
@@ -108,7 +94,17 @@
           </section>
         </div>
         <section class="main-right-traffic">
-          <h2></h2>
+          <h2>Trafikläget</h2>
+          <p>Spårvagnar i närområdet</p>
+          <div class="traffic-container"></div>
+          <template>
+            <div class="traffic-row">
+              <span class="traffic-line"></span>
+              <p class="traffic-status"></p>
+              <img class="traffic-icon" src="" alt="" />
+            </div>
+          </template>
+          <a href="traffic.html">Visa alla trafikstörningar</a>
         </section>
         <section class="main-right-police">
           <div class="police-top">
