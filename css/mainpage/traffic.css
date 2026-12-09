@@ -1,0 +1,9 @@
+.main-right-traffic {
+  background-color: var(--color-surface);
+  margin-top: 20px;
+  margin-right: 25px;
+  border-radius: 10px;
+  height: 200px;
+  padding-top: 20px;
+  padding-left: 20px;
+}

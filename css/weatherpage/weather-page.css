@@ -45,6 +45,7 @@
 .weatherpage-current_icon {
   width: 80px;
   height: 80px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
 }
 
 .weather-current-info {

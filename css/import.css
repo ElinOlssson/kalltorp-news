@@ -6,6 +6,8 @@
 @import url("mainpage/hero.css");
 @import url("mainpage/articles-mainpage.css");
 @import url("mainpage/weather-mainpage.css");
+@import url("mainpage/traffic.css");
+
 
 /* Weather page */
 @import url("weatherpage/weather-page.css");
