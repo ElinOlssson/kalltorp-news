@@ -1,11 +1,11 @@
 .main-right-traffic {
-  background-color: var(--color-surface);
   margin-top: 20px;
   margin-right: 25px;
   border-radius: 10px;
   height: auto;
   padding-top: 20px;
   padding-left: 20px;
+  border: 1px solid var(--color-boarder);
 }
 
 .traffic-line {
