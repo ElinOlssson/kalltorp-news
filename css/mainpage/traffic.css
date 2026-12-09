@@ -24,3 +24,14 @@
 .traffic-line[data-line="1"] {
   border-color: #003c5c;
 }
+
+.traffic-lines {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.traffic-icon {
+  width: 24px;
+  height: 24px;
+}

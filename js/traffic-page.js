@@ -16,7 +16,8 @@ async function getTrafficPage() {
   const data = await getTraffic();
   console.log(Object.keys(data));
 
-  const trafficContainer = document.querySelector(".traffic-container");
+  const ongoingContainer = document.querySelector(".traffic-ongoing");
+  const plannedContainer = document.querySelector(".traffic-planned");
   const trafficTemplate = document.querySelector(".traffic-template");
 
   const realTime = new Date();
@@ -59,7 +60,7 @@ async function getTrafficPage() {
 
     for (const line of lines) {
       const trafficLine = document.createElement("span");
-      trafficLine.classList.add(".traffic-line");
+      trafficLine.classList.add("traffic-line");
 
       trafficLine.textContent = line;
       trafficLine.style.backgroundColor = lineStyles[line].background;
@@ -67,13 +68,25 @@ async function getTrafficPage() {
 
       const trafficIcon = document.createElement("img");
 
-      trafficIcon.classList.add(".traffic-icon");
+      trafficIcon.classList.add("traffic-icon");
       trafficIcon.src = lineTypes[line];
       trafficIcon.alt = line === "17" ? "Buss" : "Spårvagn";
       trafficLines.appendChild(trafficIcon);
       trafficLines.appendChild(trafficLine);
     }
-    trafficContainer.appendChild(row);
+    const startTime = new Date(disruption.startTime);
+    if (startTime <= realTime) {
+      ongoingContainer.appendChild(row);
+    } else {
+      plannedContainer.appendChild(row);
+    }
+  }
+  if (ongoingContainer.children.length === 0) {
+    ongoingContainer.textContent = "Inga pågående trafikstörningar";
+  }
+
+  if (plannedContainer.children.length === 0) {
+    plannedContainer.textContent = "Inga planerade trafikstörningar";
   }
 }
 getTrafficPage();
