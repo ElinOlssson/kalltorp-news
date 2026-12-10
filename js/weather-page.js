@@ -1,7 +1,4 @@
-async function weatherPage() {
-  const data = await getWeatherData();
-  console.log(data);
-
+function weatherPage() {
   /*current section*/
   const currentNow = document.querySelector(".weatherpage-current_now");
   const currentTemperature = document.querySelector(".weatherpage-current_temperature");
@@ -20,7 +17,8 @@ async function weatherPage() {
   const current = document.querySelector(".weatherpage-current");
   const previous = document.querySelectorAll(".weatherpage-previous");
 
-  function weatherToday() {
+  async function weatherToday() {
+    const data = await getWeatherData();
     weatherContainer.innerHTML = "";
     weatherDate.textContent = "Idag, " + new Date(data.hourly.time[0]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
     previous.forEach((button) => {
@@ -52,7 +50,8 @@ async function weatherPage() {
     }
   }
 
-  function weatherTomorrow() {
+  async function weatherTomorrow() {
+    const data = await getWeatherData();
     weatherContainer.innerHTML = "";
     weatherDate.textContent = "Imorgon, " + new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
     current.style.display = "none";
