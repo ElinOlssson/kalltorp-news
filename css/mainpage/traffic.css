@@ -1,0 +1,37 @@
+.main-right-traffic {
+  margin-top: 20px;
+  margin-right: 25px;
+  border-radius: 10px;
+  height: auto;
+  padding-top: 20px;
+  padding-left: 20px;
+  border: 1px solid var(--color-boarder);
+}
+
+.traffic-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 20px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.traffic-line[data-line="1"] {
+  border-color: #003c5c;
+}
+
+.traffic-lines {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.traffic-icon {
+  width: 24px;
+  height: 24px;
+}

@@ -10,7 +10,7 @@ body {
 :root {
   /*Background color*/
   --color-background: #fdf6ed;
-  --color-surface: #f6efe4; /*police, weather section*/
+  --color-surface: #dbe2df; /*police, weather section*/
   --color-card: #fbf4e8;
 
   /*Brand color*/

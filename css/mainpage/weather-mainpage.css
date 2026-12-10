@@ -2,7 +2,7 @@
   display: block;
   max-width: auto;
   height: 200px;
-  background-color: rgb(219, 226, 223);
+  background-color: var(--color-surface);
   margin-right: 25px;
   margin-top: 30px;
   border-radius: 10px;
@@ -39,6 +39,7 @@
   max-width: 120px;
   max-height: auto;
   margin-left: -20px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
 }
 
 .weather-current_tempicon {
@@ -81,4 +82,5 @@
 .weather-time_icon {
   max-width: 40px;
   height: auto;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
 }

@@ -1,7 +1,4 @@
-async function weatherPage() {
-  const data = await getWeatherData();
-  console.log(data);
-
+function weatherPage() {
   /*current section*/
   const currentNow = document.querySelector(".weatherpage-current_now");
   const currentTemperature = document.querySelector(".weatherpage-current_temperature");
@@ -20,7 +17,47 @@ async function weatherPage() {
   const current = document.querySelector(".weatherpage-current");
   const previous = document.querySelectorAll(".weatherpage-previous");
 
-  function weatherToday() {
+  /*let todaysWeatherHTML = "";
+todaysWeatherHTML = weatherContainer.innerHTML;*/
+
+  previous.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (selectedDay > 0) {
+        selectedDay--;
+        renderWeather();
+      }
+    });
+  });
+
+  next.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (selectedDay < 6) {
+        selectedDay++;
+        renderWeather();
+      }
+    });
+  });
+
+  /*Writing today and tomorrow else only date*/
+  let selectedDay = 0;
+
+  if (selectedDay === 0) {
+    return (weatherDate.textContent = "idag, " + new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" }));
+  }
+  if (selectedDay === 1) {
+    return (weatherDate.textContent = "Imorgon, " + new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" }));
+  } else {
+    return (weatherDate.textContent = new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" }));
+  }
+
+  /*if (todaysWeatherHTML) {
+      weatherContainer = todaysWeatherHTML;
+      return;
+    }*/
+
+  /* fetch weatherToday data*/
+  async function weatherToday() {
+    const data = await getWeatherData();
     weatherContainer.innerHTML = "";
     weatherDate.textContent = "Idag, " + new Date(data.hourly.time[0]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
     previous.forEach((button) => {
@@ -31,7 +68,6 @@ async function weatherPage() {
     });
 
     current.style.display = "";
-
     currentNow.textContent = "Just nu";
     currentTemperature.textContent = Math.round(data.current.temperature_2m) + "°";
     currentIcon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
@@ -52,15 +88,19 @@ async function weatherPage() {
     }
   }
 
-  function weatherTomorrow() {
+  async function weatherWeekDays() {
+    const data = await getWeatherData();
     weatherContainer.innerHTML = "";
-    weatherDate.textContent = "Imorgon, " + new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
     current.style.display = "none";
     previous.forEach((button) => {
       button.disabled = false;
     });
     next.forEach((button) => {
-      button.disabled = true;
+      if (selectedDay === 6) {
+        return (button.disabled = true);
+      } else {
+        return (button.disabled = false);
+      }
     });
 
     for (let i = 24; i < 48; i++) {
@@ -75,15 +115,8 @@ async function weatherPage() {
     }
   }
 
-  previous.forEach((button) => {
-    button.addEventListener("click", weatherToday);
-  });
-
-  next.forEach((button) => {
-    button.addEventListener("click", weatherTomorrow);
-  });
-
   weatherToday();
+  weatherWeekDays();
 }
 
 weatherPage();

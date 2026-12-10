@@ -76,7 +76,7 @@ function weatherIconDayOrNight(weatherCode, is_day) {
 
 async function getWeatherData() {
   const response = await fetch(
-    "https://api.open-meteo.com/v1/forecast?latitude=57.71747&longitude=12.02439&hourly=temperature_2m,weather_code,precipitation_probability,is_day,precipitation,wind_speed_10m,wind_direction_10m,apparent_temperature,wind_gusts_10m&models=best_match&current=weather_code,temperature_2m,precipitation,is_day,wind_speed_10m&timezone=auto&forecast_days=3&wind_speed_unit=ms",
+    "https://api.open-meteo.com/v1/forecast?latitude=57.71747&longitude=12.02439&hourly=temperature_2m,weather_code,precipitation_probability,is_day,precipitation,wind_speed_10m,wind_direction_10m,apparent_temperature,wind_gusts_10m&models=best_match&current=weather_code,temperature_2m,precipitation,is_day,wind_speed_10m&timezone=auto&forecast_days=7&wind_speed_unit=ms",
   );
   const data = await response.json();
   return data;
