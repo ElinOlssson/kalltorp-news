@@ -20,20 +20,25 @@ function weatherPage() {
   /*Writing today and tomorrow else only date*/
   let selectedDay = 0;
 
-  let cachedData = null;
-  let lastFetched = 0;
+  let cachedData = {};
+  let lastFetched = {};
   let weatherCache = {};
 
   const cacheTime = 15 * 60 * 1000;
 
   async function getCachedWeather() {
-    if (cachedData === null || Date.now() - lastFetched >= cacheTime) {
-      cachedData = await getWeatherData();
-      lastFetched = Date.now();
-      weatherCache = {};
+    if (cachedData[selectedDay] === undefined || 
+      Date.now() - lastFetched[selectedDay] >= cacheTime) 
+      {
+      console.log("Hämtar ny data från API");
+      cachedData[selectedDay] = await getWeatherData();
+      lastFetched[selectedDay] = Date.now();
+      delete weatherCache[selectedDay];
+    } else {
+      console.log("Använder sparad API-data");
     }
 
-    return cachedData;
+    return cachedData[selectedDay];
   }
 
   previous.forEach((button) => {
