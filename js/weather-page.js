@@ -22,8 +22,8 @@ function weatherPage() {
   let cachedData = {};
   let lastFetched = {};
   let weatherCache = {};
-
   const cacheTime = 15 * 60 * 1000;
+
   /* Hämtar ny data om den valda dagen inte har besökts tidigare
 eller om det har gått mer än 15 minuter sen datan hämtades. */
   async function getCachedWeather() {
