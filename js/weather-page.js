@@ -17,11 +17,24 @@ function weatherPage() {
   const current = document.querySelector(".weatherpage-current");
   const previous = document.querySelectorAll(".weatherpage-previous");
 
-  /*let todaysWeatherHTML = "";
-todaysWeatherHTML = weatherContainer.innerHTML;*/
-
   /*Writing today and tomorrow else only date*/
   let selectedDay = 0;
+
+  let cachedData = null;
+  let lastFetched = 0;
+  let weatherCache = {};
+
+  const cacheTime = 15 * 60 * 1000;
+
+  async function getCachedWeather() {
+    if (cachedData === null || Date.now() - lastFetched >= cacheTime) {
+      cachedData = await getWeatherData();
+      lastFetched = Date.now();
+      weatherCache = {};
+    }
+
+    return cachedData;
+  }
 
   previous.forEach((button) => {
     button.addEventListener("click", () => {
@@ -63,6 +76,10 @@ todaysWeatherHTML = weatherContainer.innerHTML;*/
   }
 
   function renderWeatherRows(data, startIndex, endIndex) {
+    if (weatherCache[selectedDay] !== undefined) {
+      weatherContainer.innerHTML = weatherCache[selectedDay];
+      return;
+    }
     for (let i = startIndex; i < endIndex; i++) {
       const row = weatherTemplate.content.cloneNode(true);
       row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
@@ -73,16 +90,12 @@ todaysWeatherHTML = weatherContainer.innerHTML;*/
       row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
       weatherContainer.appendChild(row);
     }
+    weatherCache[selectedDay] = weatherContainer.innerHTML;
   }
-
-  /*if (todaysWeatherHTML) {
-      weatherContainer = todaysWeatherHTML;
-      return;
-    }*/
 
   /* fetch weatherToday data*/
   async function weatherToday() {
-    const data = await getWeatherData();
+    const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
     renderDate(data);
     previous.forEach((button) => {
@@ -105,7 +118,7 @@ todaysWeatherHTML = weatherContainer.innerHTML;*/
   }
 
   async function weatherWeekDays() {
-    const data = await getWeatherData();
+    const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
     renderDate(data);
     current.style.display = "none";
