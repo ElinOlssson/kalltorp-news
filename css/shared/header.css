@@ -3,8 +3,10 @@
 /*header mobile first*/
 
 .header-top {
-  display: block;
-  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px;
 }
 
 .header-top_heading {
@@ -21,7 +23,7 @@
   align-items: center;
   gap: 80px;
   border-top: 0.5px solid var(--color-boarder);
-  border-bottom: 0.5px solid var(--color-boarder);
+  border-bottom: none;
   margin: 20px 0px;
   padding-top: 10px;
   padding-bottom: 10px;
@@ -32,7 +34,7 @@
   display: none;
 }
 
-.header-middle img {
+.header-top img {
   display: block;
   height: 30px;
   width: 30px;
@@ -40,6 +42,10 @@
 
 /* Desktop*/
 @media screen and (min-width: 1024px) {
+  .header-top {
+    display: block;
+    margin-top: 20px;
+  }
   .header-top_heading {
     font-size: 64px;
   }
@@ -69,7 +75,7 @@
     text-decoration: underline;
   }
 
-  .header-middle img {
+  .header-top img {
     display: none;
   }
 }

@@ -17,8 +17,29 @@ function weatherPage() {
   const current = document.querySelector(".weatherpage-current");
   const previous = document.querySelectorAll(".weatherpage-previous");
 
-  /*let todaysWeatherHTML = "";
-todaysWeatherHTML = weatherContainer.innerHTML;*/
+  /*Writing today and tomorrow else only date*/
+  let selectedDay = 0;
+
+  let cachedData = {};
+  let lastFetched = {};
+  let weatherCache = {};
+
+  const cacheTime = 15 * 60 * 1000;
+
+  async function getCachedWeather() {
+    if (cachedData[selectedDay] === undefined || 
+      Date.now() - lastFetched[selectedDay] >= cacheTime) 
+      {
+      console.log("Hämtar ny data från API");
+      cachedData[selectedDay] = await getWeatherData();
+      lastFetched[selectedDay] = Date.now();
+      delete weatherCache[selectedDay];
+    } else {
+      console.log("Använder sparad API-data");
+    }
+
+    return cachedData[selectedDay];
+  }
 
   previous.forEach((button) => {
     button.addEventListener("click", () => {
@@ -38,28 +59,50 @@ todaysWeatherHTML = weatherContainer.innerHTML;*/
     });
   });
 
-  /*Writing today and tomorrow else only date*/
-  let selectedDay = 0;
+  /*date*/
+  function renderDate(data) {
+    const selectedDate = new Date(data.hourly.time[selectedDay * 24]);
+    const date = selectedDate.toLocaleDateString("sv-SE", {
+      day: "numeric",
+      month: "long",
+    });
 
-  if (selectedDay === 0) {
-    return (weatherDate.textContent = "idag, " + new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" }));
-  }
-  if (selectedDay === 1) {
-    return (weatherDate.textContent = "Imorgon, " + new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" }));
-  } else {
-    return (weatherDate.textContent = new Date(data.hourly.time[24]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" }));
+    const weekday = selectedDate.toLocaleDateString("sv-SE", {
+      weekday: "long",
+    });
+
+    if (selectedDay === 0) {
+      weatherDate.textContent = "idag, " + date;
+    } else if (selectedDay === 1) {
+      weatherDate.textContent = "Imorgon, " + date;
+    } else {
+      weatherDate.textContent = weekday + ", " + date;
+    }
   }
 
-  /*if (todaysWeatherHTML) {
-      weatherContainer = todaysWeatherHTML;
+  function renderWeatherRows(data, startIndex, endIndex) {
+    if (weatherCache[selectedDay] !== undefined) {
+      weatherContainer.innerHTML = weatherCache[selectedDay];
       return;
-    }*/
+    }
+    for (let i = startIndex; i < endIndex; i++) {
+      const row = weatherTemplate.content.cloneNode(true);
+      row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
+      row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
+      row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
+      row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
+      row.querySelector(".weatherpage_precipitation").textContent = data.hourly.precipitation[i] + "mm";
+      row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
+      weatherContainer.appendChild(row);
+    }
+    weatherCache[selectedDay] = weatherContainer.innerHTML;
+  }
 
   /* fetch weatherToday data*/
   async function weatherToday() {
-    const data = await getWeatherData();
+    const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
-    weatherDate.textContent = "Idag, " + new Date(data.hourly.time[0]).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
+    renderDate(data);
     previous.forEach((button) => {
       button.disabled = true;
     });
@@ -76,21 +119,13 @@ todaysWeatherHTML = weatherContainer.innerHTML;*/
     currentPrecipitation.textContent = data.current.precipitation + "mm";
 
     const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
-    for (let i = nextHourIndex; i < 24; i++) {
-      const row = weatherTemplate.content.cloneNode(true);
-      row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
-      row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
-      row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
-      row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
-      row.querySelector(".weatherpage_precipitation").textContent = data.hourly.precipitation[i] + "mm";
-      row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
-      weatherContainer.appendChild(row);
-    }
+    renderWeatherRows(data, nextHourIndex, 24);
   }
 
   async function weatherWeekDays() {
-    const data = await getWeatherData();
+    const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
+    renderDate(data);
     current.style.display = "none";
     previous.forEach((button) => {
       button.disabled = false;
@@ -103,20 +138,20 @@ todaysWeatherHTML = weatherContainer.innerHTML;*/
       }
     });
 
-    for (let i = 24; i < 48; i++) {
-      const row = weatherTemplate.content.cloneNode(true);
-      row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
-      row.querySelector(".weatherpage_icon").src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[i], data.hourly.is_day[i]);
-      row.querySelector(".weatherpage_temperature").textContent = Math.round(data.hourly.temperature_2m[i]) + "°";
-      row.querySelector(".weatherpage_description").textContent = weatherDescriptions[data.hourly.weather_code[i]];
-      row.querySelector(".weatherpage_precipitation").textContent = data.hourly.precipitation[i] + "mm";
-      row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
-      weatherContainer.appendChild(row);
+    const startIndex = selectedDay * 24;
+    const endIndex = startIndex + 24;
+    renderWeatherRows(data, startIndex, endIndex);
+  }
+
+  function renderWeather() {
+    if (selectedDay === 0) {
+      weatherToday();
+    } else {
+      weatherWeekDays();
     }
   }
 
-  weatherToday();
-  weatherWeekDays();
+  renderWeather();
 }
 
 weatherPage();
