@@ -14,7 +14,6 @@ const lineTypes = {
 
 async function getTrafficPage() {
   const data = await getTraffic();
-  console.log(Object.keys(data));
 
   const ongoingContainer = document.querySelector(".traffic-ongoing");
   const plannedContainer = document.querySelector(".traffic-planned");

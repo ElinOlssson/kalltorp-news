@@ -3,7 +3,7 @@ async function getArticles() {
   const response = await fetch("data/articles.json");
   const articles = await response.json();
 
-  //hämtar containern & template taggen där jag ska lägga in card infon
+  //Hämtar containern & template taggen där jag ska lägga in card infon
   const articleContainer = document.querySelector(".article_cards");
   const articleTemplate = document.querySelector("#article-template");
 

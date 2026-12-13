@@ -17,19 +17,17 @@ function weatherPage() {
   const current = document.querySelector(".weatherpage-current");
   const previous = document.querySelectorAll(".weatherpage-previous");
 
-  /*Writing today and tomorrow else only date*/
   let selectedDay = 0;
 
   let cachedData = {};
   let lastFetched = {};
   let weatherCache = {};
-
   const cacheTime = 15 * 60 * 1000;
 
+  /* Hämtar ny data om den valda dagen inte har besökts tidigare
+eller om det har gått mer än 15 minuter sen datan hämtades. */
   async function getCachedWeather() {
-    if (cachedData[selectedDay] === undefined || 
-      Date.now() - lastFetched[selectedDay] >= cacheTime) 
-      {
+    if (cachedData[selectedDay] === undefined || Date.now() - lastFetched[selectedDay] >= cacheTime) {
       console.log("Hämtar ny data från API");
       cachedData[selectedDay] = await getWeatherData();
       lastFetched[selectedDay] = Date.now();
@@ -37,10 +35,11 @@ function weatherPage() {
     } else {
       console.log("Använder sparad API-data");
     }
-
     return cachedData[selectedDay];
   }
 
+  /* Knappar för navigering*/
+  /* Går tillbaka en dag om användaren inte redan är på dagens datum */
   previous.forEach((button) => {
     button.addEventListener("click", () => {
       if (selectedDay > 0) {
@@ -49,7 +48,7 @@ function weatherPage() {
       }
     });
   });
-
+  /* Går framåt en dag om användaren inte redan är på sista dagen */
   next.forEach((button) => {
     button.addEventListener("click", () => {
       if (selectedDay < 6) {
@@ -59,7 +58,7 @@ function weatherPage() {
     });
   });
 
-  /*date*/
+  /*funktion för att visa rätt datum och veckodag beroende på vilken dag man har navigerat till*/
   function renderDate(data) {
     const selectedDate = new Date(data.hourly.time[selectedDay * 24]);
     const date = selectedDate.toLocaleDateString("sv-SE", {
@@ -79,7 +78,8 @@ function weatherPage() {
       weatherDate.textContent = weekday + ", " + date;
     }
   }
-
+  /* Loopar igenom väderdatan, skapar väderraderna och sparar
+HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte. */
   function renderWeatherRows(data, startIndex, endIndex) {
     if (weatherCache[selectedDay] !== undefined) {
       weatherContainer.innerHTML = weatherCache[selectedDay];
@@ -122,6 +122,7 @@ function weatherPage() {
     renderWeatherRows(data, nextHourIndex, 24);
   }
 
+  /*function för att hämta innehåll för alla veckodagar */
   async function weatherWeekDays() {
     const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
