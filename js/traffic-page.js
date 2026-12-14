@@ -51,80 +51,91 @@ function renderTrafficLines(container, lines, showIcon = false) {
 const severityDescriptions = {
   slight: "Mindre störning",
   normal: "Trafikstörning",
-  severe:	"Allvarlig störning",
+  severe: "Allvarlig störning",
 };
 
 async function getTrafficPage() {
-  const data = await getTraffic();
+  try {
+    const data = await getTraffic();
 
-  console.log(data);
+    const ongoingContainer = document.querySelector(".traffic-ongoing");
+    const plannedContainer = document.querySelector(".traffic-planned");
+    const trafficTemplate = document.querySelector(".traffic-template");
 
-  const ongoingContainer = document.querySelector(".traffic-ongoing");
-  const plannedContainer = document.querySelector(".traffic-planned");
-  const trafficTemplate = document.querySelector(".traffic-template");
+    const realTime = new Date();
 
-  const realTime = new Date();
+    const displayedDisruptions = [];
+    const allDisruptions = [];
 
-  const displayedDisruptions = [];
-  const allDisruptions = [];
+    for (const [line, disruptions] of Object.entries(data)) {
+      for (const disruption of disruptions) {
+        const endTime = new Date(disruption.endTime);
 
-  for (const [line, disruptions] of Object.entries(data)) {
-    for (const disruption of disruptions) {
-      const endTime = new Date(disruption.endTime);
+        if (endTime <= realTime) {
+          continue;
+        }
 
-      if (endTime <= realTime) {
-        continue;
+        if (displayedDisruptions.includes(disruption.situationNumber)) {
+          const existingDisruption = allDisruptions.find((item) => item.disruption.situationNumber === disruption.situationNumber);
+
+          existingDisruption.lines.push(line);
+
+          continue;
+        }
+
+        displayedDisruptions.push(disruption.situationNumber);
+        allDisruptions.push({ lines: [line], disruption: disruption });
+      }
+    }
+
+    /*sorterar pågående störningar till senaste först och kommande störningar till närmaste*/
+    allDisruptions.sort((a, b) => {
+      const startA = new Date(a.disruption.startTime);
+      const startB = new Date(b.disruption.startTime);
+
+      if (startA <= realTime && startB <= realTime) {
+        return startB - startA;
       }
 
-      if (displayedDisruptions.includes(disruption.situationNumber)) {
-        const existingDisruption = allDisruptions.find((item) => item.disruption.situationNumber === disruption.situationNumber);
+      return startA - startB;
+    });
 
-        existingDisruption.lines.push(line);
+    for (const { lines, disruption } of allDisruptions) {
+      const row = trafficTemplate.content.cloneNode(true);
+      row.querySelector(".traffic-status").textContent = severityDescriptions[disruption.severity] || disruption.severity;
+      row.querySelector(".traffic-description").textContent = disruption.description;
+      row.querySelector(".traffic-startTime").textContent = formatTrafficDate(disruption.startTime);
+      row.querySelector(".traffic-endTime").textContent = formatTrafficDate(disruption.endTime);
+      row.querySelector(".traffic-title").textContent = disruption.title;
+      const trafficLines = row.querySelector(".traffic-lines");
 
-        continue;
+      renderTrafficLines(trafficLines, lines, true);
+      const startTime = new Date(disruption.startTime);
+      if (startTime <= realTime) {
+        ongoingContainer.appendChild(row);
+      } else {
+        plannedContainer.appendChild(row);
       }
-
-      displayedDisruptions.push(disruption.situationNumber);
-      allDisruptions.push({ lines: [line], disruption: disruption });
     }
-  }
-
-
-  /*sorterar pågående störningar till senaste först och kommande störningar till närmaste*/
-  allDisruptions.sort((a, b) => {
-    const startA = new Date(a.disruption.startTime);
-    const startB = new Date(b.disruption.startTime);
-
-    if (startA <= realTime && startB <= realTime) {
-      return startB - startA;
+    if (ongoingContainer.children.length === 0) {
+      ongoingContainer.textContent = "Inga pågående trafikstörningar";
     }
 
-    return startA - startB;
-  });
-
-  for (const { lines, disruption } of allDisruptions) {
-    const row = trafficTemplate.content.cloneNode(true);
-    row.querySelector(".traffic-status").textContent = severityDescriptions[disruption.severity] || disruption.severity;
-    row.querySelector(".traffic-description").textContent = disruption.description;
-    row.querySelector(".traffic-startTime").textContent = formatTrafficDate(disruption.startTime);
-    row.querySelector(".traffic-endTime").textContent = formatTrafficDate(disruption.endTime);
-    row.querySelector(".traffic-title").textContent = disruption.title;
-    const trafficLines = row.querySelector(".traffic-lines");
-
-    renderTrafficLines(trafficLines, lines, true);
-    const startTime = new Date(disruption.startTime);
-    if (startTime <= realTime) {
-      ongoingContainer.appendChild(row);
-    } else {
-      plannedContainer.appendChild(row);
+    if (plannedContainer.children.length === 0) {
+      plannedContainer.textContent = "Inga planerade trafikstörningar";
     }
-  }
-  if (ongoingContainer.children.length === 0) {
-    ongoingContainer.textContent = "Inga pågående trafikstörningar";
-  }
+  } catch (error) {
+    console.error(error);
 
-  if (plannedContainer.children.length === 0) {
-    plannedContainer.textContent = "Inga planerade trafikstörningar";
+    const trafficContainer = document.querySelector(".main-right-traffic");
+
+    trafficContainer.innerHTML = `
+      <h2>Trafikläget</h2>
+      <p class="traffic-error">
+        Det gick inte att hämta trafikinformationen.
+        Försök igen senare.
+      </p>
+    `;
   }
 }
 const monitoredLines = document.querySelector(".traffic-monitored-lines");
