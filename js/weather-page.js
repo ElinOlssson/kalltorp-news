@@ -171,11 +171,19 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
     renderWeatherRows(data, startIndex, endIndex);
   }
 
-  function renderWeather() {
-    if (selectedDay === 0) {
-      weatherToday();
-    } else {
-      weatherWeekDays();
+  async function renderWeather() {
+    try {
+      if (selectedDay === 0) {
+        await weatherToday();
+      } else {
+        await weatherWeekDays();
+      }
+    } catch (error) {
+      console.error(error);
+
+      current.style.display = "none";
+
+      weatherContainer.textContent = "Det gick inte att hämta väderinformationen. Försök igen senare.";
     }
   }
 

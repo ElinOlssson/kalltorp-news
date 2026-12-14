@@ -85,6 +85,9 @@ async function getWeatherData(startDate, endDate) {
   }
 
   const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Det gick inte att hämta väderdata");
+  }
   const data = await response.json();
   console.log("Hämtat datum:", data.hourly.time[0].slice(0, 10));
   return data;
