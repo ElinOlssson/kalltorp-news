@@ -1,15 +1,8 @@
 .weatherpage-main {
   justify-content: center;
+  margin-top: 50px;
 }
 
-.weatherpage-h2 {
-  margin-left: 20px;
-  margin-top: 15px;
-  margin-bottom: 30px;
-  font-family: var(--font-heading-playfair);
-  font-weight: 300;
-  font-size: 20px;
-}
 .weatherpage-navigation {
   display: flex;
   justify-content: center;
@@ -142,11 +135,17 @@
 }
 
 .weatherpage-date {
-  width: 190px;
+  width: 220px;
   flex-shrink: 0;
   text-align: center;
   white-space: nowrap;
+  background-color: transparent;
+  border: none;
   font-family: var(--font-body-inter);
+  font-size: 20px;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px;
 }
 
 .weatherpage-date::first-letter {
@@ -162,6 +161,11 @@
     margin: 30px 130px;
   }
 
+  .weatherpage-navigation {
+    margin-bottom: 20px;
+}
+
+
   .weather-current-second {
     gap: 40px;
   }
@@ -176,6 +180,12 @@
 
   .weatherpage-labels {
     grid-template-columns: repeat(6, 1fr);
+  }
+
+  .weatherpage-row,
+  .weatherpage-labels {
+    max-width: 1200px;
+    margin-inline: auto;
   }
 
   .weatherpage-label-description {
@@ -204,7 +214,7 @@
   .weatherpage-date {
     font-family: var(--font-body-inter);
     font-size: 28px;
-    width: 300px;
+    width: 330px;
   }
   .weatherpage-h2 {
     margin-left: 40px;

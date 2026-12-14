@@ -30,9 +30,9 @@ foreach ($lines as $line => $gid) {
         ]
     );
 
-$body = $response->getBody()->getContents();
+    $body = $response->getBody()->getContents();
 
-$traffic[$line] = json_decode($body, true);
+    $traffic[$line] = json_decode($body, true);
 }
 
 

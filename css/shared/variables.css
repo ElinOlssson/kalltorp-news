@@ -15,16 +15,17 @@ body {
 
   /*Brand color*/
   --color-primary: #162014;
-  --color-accent: #464f35;
+  --color-accent: #1f1710;
   --color-green-dark: #2c3822;
   --color-green-light: #d8dcb6;
   --color-yellow: rgb(145, 142, 0);
-  --color-orange: rgb(215, 69, 69);
+  --color-orange: rgb(191, 141, 35);
 
 
   /* Text colors */
   --color-text: #111111;
   --color-text-light: #fdf6ed;
+  --color-text-brown: rgb(41, 34, 19);
 
   /*Border color */
   --color-boarder: #b7b9ac;

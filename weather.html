@@ -24,11 +24,12 @@
   <body>
     <div class="header"></div>
     <main>
-      <h2 class="weatherpage-h2">Kålltorp Väder</h2>
       <div class="weatherpage-main">
         <div class="weatherpage-navigation">
           <button class="weatherpage-previous">←</button>
-          <h3 class="weatherpage-date">IDAG</h3>
+
+          <select class="weatherpage-date" aria-label="Välj prognosdag"></select>
+
           <button class="weatherpage-next">→</button>
         </div>
         <section class="weatherpage-current">
@@ -80,7 +81,6 @@
           </div>
 
           <div class="weatherpage-forecast"></div>
-          <div class="weatherpage-forecast"></div>
           <div class="weatherpage-navigation" id="bottom-buttons">
             <button class="weatherpage-previous">←</button>
             <button class="weatherpage-next">→</button>
@@ -88,6 +88,19 @@
         </section>
       </div>
     </main>
-    <footer></footer>
+    <footer class="footer">
+      <h2>Kålltorpsbladet</h2>
+      <p>Din lokala nyhetskälla i Kålltorp med omnejd.</p>
+      <nav class="footer-navigation">
+        <a href="index.html">Startsida</a>
+        <a href="news.html">Nyheter</a>
+        <a href="weather.html">Väder</a>
+        <a href="traffic.html">Trafik</a>
+        <a href="contact.html">Kontakt</a>
+      </nav>
+      <div class="footer-bottom">
+        <p>© 2026 Kålltorpsbladet. Alla rättigheter förbehållna.</p>
+      </div>
+    </footer>
   </body>
 </html>

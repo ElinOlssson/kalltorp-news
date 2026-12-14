@@ -51,6 +51,7 @@ function renderTrafficLines(container, lines, showIcon = false) {
 const severityDescriptions = {
   slight: "Mindre störning",
   normal: "Trafikstörning",
+  severe:	"Allvarlig störning",
 };
 
 async function getTrafficPage() {

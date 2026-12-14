@@ -24,12 +24,48 @@ function weatherPage() {
   let weatherCache = {};
   const cacheTime = 15 * 60 * 1000;
 
+  function createDateOptions() {
+    for (let i = 0; i < 7; i++) {
+      const selectedDate = new Date();
+      selectedDate.setDate(selectedDate.getDate() + i);
+
+      const date = selectedDate.toLocaleDateString("sv-SE", {
+        day: "numeric",
+        month: "long",
+      });
+
+      const weekday = selectedDate.toLocaleDateString("sv-SE", {
+        weekday: "long",
+      });
+
+      const option = document.createElement("option");
+      option.value = i;
+
+      if (i === 0) {
+        option.textContent = "Idag, " + date;
+      } else if (i === 1) {
+        option.textContent = "Imorgon, " + date;
+      } else {
+        option.textContent = weekday + ", " + date;
+      }
+
+      weatherDate.appendChild(option);
+    }
+  }
+
+  createDateOptions();
+
   /* Hämtar ny data om den valda dagen inte har besökts tidigare
 eller om det har gått mer än 15 minuter sen datan hämtades. */
   async function getCachedWeather() {
     if (cachedData[selectedDay] === undefined || Date.now() - lastFetched[selectedDay] >= cacheTime) {
       console.log("Hämtar ny data från API");
-      cachedData[selectedDay] = await getWeatherData();
+      const selectedDate = new Date();
+      selectedDate.setDate(selectedDate.getDate() + selectedDay);
+
+      const date = selectedDate.toLocaleDateString("sv-SE");
+
+      cachedData[selectedDay] = await getWeatherData(date, date);
       lastFetched[selectedDay] = Date.now();
       delete weatherCache[selectedDay];
     } else {
@@ -58,24 +94,14 @@ eller om det har gått mer än 15 minuter sen datan hämtades. */
     });
   });
 
+  weatherDate.addEventListener("change", () => {
+    selectedDay = Number(weatherDate.value);
+    renderWeather();
+  });
+
   /*funktion för att visa rätt datum och veckodag beroende på vilken dag man har navigerat till*/
-  function renderDate(data) {
-    const selectedDate = new Date(data.hourly.time[selectedDay * 24]);
-    const date = selectedDate.toLocaleDateString("sv-SE", {
-      day: "numeric", month: "long",
-    });
-
-    const weekday = selectedDate.toLocaleDateString("sv-SE", {
-      weekday: "long",
-    });
-
-    if (selectedDay === 0) {
-      weatherDate.textContent = "idag, " + date;
-    } else if (selectedDay === 1) {
-      weatherDate.textContent = "Imorgon, " + date;
-    } else {
-      weatherDate.textContent = weekday + ", " + date;
-    }
+  function renderDate() {
+    weatherDate.value = selectedDay;
   }
   /* Loopar igenom väderdatan, skapar väderraderna och sparar
 HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte. */
@@ -101,7 +127,7 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
   async function weatherToday() {
     const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
-    renderDate(data);
+    renderDate();
     previous.forEach((button) => {
       button.disabled = true;
     });
@@ -118,14 +144,17 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
     currentPrecipitation.textContent = data.current.precipitation + "mm";
 
     const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
-    renderWeatherRows(data, nextHourIndex, 24);
+
+    if (nextHourIndex !== -1) {
+      renderWeatherRows(data, nextHourIndex, data.hourly.time.length);
+    }
   }
 
   /*function för att hämta innehåll för alla veckodagar */
   async function weatherWeekDays() {
     const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
-    renderDate(data);
+    renderDate();
     current.style.display = "none";
     previous.forEach((button) => {
       button.disabled = false;
@@ -137,9 +166,8 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
         return (button.disabled = false);
       }
     });
-
-    const startIndex = selectedDay * 24;
-    const endIndex = startIndex + 24;
+    const startIndex = 0;
+    const endIndex = data.hourly.time.length;
     renderWeatherRows(data, startIndex, endIndex);
   }
 

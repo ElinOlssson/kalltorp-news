@@ -1,10 +1,10 @@
 .main-right-traffic {
-  margin-top: 20px;
-  margin-right: 25px;
+  margin: 20px 8px 20px 8px;
   border-radius: 10px;
   height: auto;
   padding: 20px;
-  border: 1px solid var(--color-boarder);
+  background-color: var(--color-green-dark);
+  color: var(--color-text-light);
 }
 
 .traffic-line {
@@ -34,6 +34,7 @@
 .traffic-icon {
   width: 24px;
   height: 24px;
+  filter: brightness(0) invert(1);
 }
 
 .traffic-row {
@@ -57,7 +58,7 @@
 }
 
 .traffic-status {
-  color: #a35b22;
+  color: var(--color-orange);
   font-weight: 500;
 }
 
@@ -65,7 +66,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  color: #777;
+  color: #c5c0b7;
 }
 
 .traffic-time p {
@@ -88,6 +89,11 @@
   font-family: var(--font-body-inter);
   font-size: 14px;
   line-height: 1.5;
+  border-top: none;
+}
+
+.traffic-row:last-child {
+  border-bottom: none;
 }
 
 .main-right-traffic h3 {
@@ -110,14 +116,26 @@
   font-weight: 700;
 }
 
-.traffic-source {
+.main-right-traffic .traffic-source {
   display: flex;
   font-size: 12px;
-  color: #777;
+  color: #c5c0b7;
   margin-top: 16px;
   justify-content: flex-end;
+  gap: 4px;
 }
 
 .traffic-source a {
   color: inherit;
+  font-size: 12px;
+}
+
+@media screen and (min-width: 1024px) {
+  .main-right-traffic {
+    margin-top: 20px;
+    margin-right: 25px;
+    margin-left: 0;
+    height: auto;
+    padding: 20px;
+  }
 }
