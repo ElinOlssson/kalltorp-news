@@ -12,8 +12,51 @@ const lineTypes = {
   17: "images/traffic/bus.svg",
 };
 
+/* Omvandlar datum formatet till text och rätt antal siffror*/
+function formatTrafficDate(date) {
+  return new Date(date).toLocaleString("sv-SE", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+/*hämtar kollektivlinjes styling och innehåll och hämtar icon för buss eller spårvagn */
+function renderTrafficLines(container, lines, showIcon = false) {
+  for (const line of lines) {
+    const trafficLine = document.createElement("span");
+
+    trafficLine.classList.add("traffic-line");
+    trafficLine.dataset.line = line;
+    trafficLine.textContent = line;
+    trafficLine.style.backgroundColor = lineStyles[line].background;
+    trafficLine.style.color = lineStyles[line].color;
+
+    if (showIcon) {
+      const trafficIcon = document.createElement("img");
+
+      trafficIcon.classList.add("traffic-icon");
+      trafficIcon.src = lineTypes[line];
+      trafficIcon.alt = line === "17" ? "Buss" : "Spårvagn";
+
+      container.appendChild(trafficIcon);
+    }
+
+    container.appendChild(trafficLine);
+  }
+}
+
+/* Byter ut severity beskrivning till mer passande */
+const severityDescriptions = {
+  slight: "Mindre störning",
+  normal: "Trafikstörning",
+};
+
 async function getTrafficPage() {
   const data = await getTraffic();
+
+  console.log(data);
 
   const ongoingContainer = document.querySelector(".traffic-ongoing");
   const plannedContainer = document.querySelector(".traffic-planned");
@@ -45,34 +88,29 @@ async function getTrafficPage() {
     }
   }
 
+
+  /*sorterar pågående störningar till senaste först och kommande störningar till närmaste*/
   allDisruptions.sort((a, b) => {
-    let earliestFirst = new Date(a.disruption.startTime) - new Date(b.disruption.startTime);
-    return earliestFirst;
+    const startA = new Date(a.disruption.startTime);
+    const startB = new Date(b.disruption.startTime);
+
+    if (startA <= realTime && startB <= realTime) {
+      return startB - startA;
+    }
+
+    return startA - startB;
   });
 
   for (const { lines, disruption } of allDisruptions) {
     const row = trafficTemplate.content.cloneNode(true);
-    row.querySelector(".traffic-status").textContent = disruption.severity;
-    row.querySelector(".traffic-startTime").textContent = disruption.startTime;
-    row.querySelector(".traffic-endTime").textContent = disruption.endTime;
+    row.querySelector(".traffic-status").textContent = severityDescriptions[disruption.severity] || disruption.severity;
+    row.querySelector(".traffic-description").textContent = disruption.description;
+    row.querySelector(".traffic-startTime").textContent = formatTrafficDate(disruption.startTime);
+    row.querySelector(".traffic-endTime").textContent = formatTrafficDate(disruption.endTime);
+    row.querySelector(".traffic-title").textContent = disruption.title;
     const trafficLines = row.querySelector(".traffic-lines");
 
-    for (const line of lines) {
-      const trafficLine = document.createElement("span");
-      trafficLine.classList.add("traffic-line");
-
-      trafficLine.textContent = line;
-      trafficLine.style.backgroundColor = lineStyles[line].background;
-      trafficLine.style.color = lineStyles[line].color;
-
-      const trafficIcon = document.createElement("img");
-
-      trafficIcon.classList.add("traffic-icon");
-      trafficIcon.src = lineTypes[line];
-      trafficIcon.alt = line === "17" ? "Buss" : "Spårvagn";
-      trafficLines.appendChild(trafficIcon);
-      trafficLines.appendChild(trafficLine);
-    }
+    renderTrafficLines(trafficLines, lines, true);
     const startTime = new Date(disruption.startTime);
     if (startTime <= realTime) {
       ongoingContainer.appendChild(row);
@@ -88,4 +126,8 @@ async function getTrafficPage() {
     plannedContainer.textContent = "Inga planerade trafikstörningar";
   }
 }
+const monitoredLines = document.querySelector(".traffic-monitored-lines");
+
+renderTrafficLines(monitoredLines, Object.keys(lineStyles));
+
 getTrafficPage();

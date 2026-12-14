@@ -1,17 +1,12 @@
 <?php
 
-use Dotenv\Dotenv;
 use GuzzleHttp\Client;
 
 require_once __DIR__ . '/vendor/autoload.php';
 
-$dotenv = Dotenv::createImmutable(__DIR__ . '/.secrets');
-$dotenv->load();
-
-$token = $_ENV['VASTTRAFIK_ACCESS_TOKEN'];
+$token = require __DIR__ . '/traffic-token.php';
 
 $client = new Client();
-
 
 $lines = [
     '1' => '9011014500100000',
@@ -35,8 +30,11 @@ foreach ($lines as $line => $gid) {
         ]
     );
 
-    $traffic[$line] = json_decode($response->getBody()->getContents(), true);
+$body = $response->getBody()->getContents();
+
+$traffic[$line] = json_decode($body, true);
 }
+
 
 header('Content-Type: application/json');
 

@@ -3,8 +3,7 @@
   margin-right: 25px;
   border-radius: 10px;
   height: auto;
-  padding-top: 20px;
-  padding-left: 20px;
+  padding: 20px;
   border: 1px solid var(--color-boarder);
 }
 
@@ -15,7 +14,8 @@
   width: 32px;
   height: 32px;
   border-radius: 4px;
-  font-weight: bold;
+  font-family: var(--font-body-inter);
+  font-weight: 700;
   font-size: 20px;
   border: 1px solid transparent;
   flex-shrink: 0;
@@ -34,4 +34,90 @@
 .traffic-icon {
   width: 24px;
   height: 24px;
+}
+
+.traffic-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--color-boarder);
+}
+
+.traffic-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.traffic-description {
+  line-height: 1.6;
+}
+
+.traffic-status {
+  color: #a35b22;
+  font-weight: 500;
+}
+
+.traffic-time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #777;
+}
+
+.traffic-time p {
+  font-size: 12px;
+}
+
+.traffic-lines {
+  flex-wrap: wrap;
+}
+
+.main-right-traffic h2 {
+  font-family: var(--font-heading-playfair);
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.main-right-traffic p,
+.traffic-ongoing,
+.traffic-planned {
+  font-family: var(--font-body-inter);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.main-right-traffic h3 {
+  font-family: var(--font-body-inter);
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--color-boarder);
+}
+
+.traffic-monitored-lines {
+  display: flex;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.traffic-title {
+  font-weight: 700;
+}
+
+.traffic-source {
+  display: flex;
+  font-size: 12px;
+  color: #777;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.traffic-source a {
+  color: inherit;
 }

@@ -7,5 +7,3 @@ async function getTraffic() {
     return data;
     
 }
-
-getTraffic();

@@ -11,7 +11,7 @@ body {
   /*Background color*/
   --color-background: #fdf6ed;
   --color-surface: #dbe2df; /*police, weather section*/
-  --color-card: #fbf4e8;
+  --color-surface-secondary: #fbf4e8;
 
   /*Brand color*/
   --color-primary: #162014;
@@ -21,7 +21,6 @@ body {
 
   /* Text colors */
   --color-text: #111111;
-  --color-text-muted: #66665e;
   --color-text-light: #fdf6ed;
 
   /*Border color */
