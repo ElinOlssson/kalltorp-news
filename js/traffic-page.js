@@ -3,7 +3,6 @@ const lineStyles = {
   3: { background: "#0081C3", color: "#FFFFFF" },
   5: { background: "#EF3E42", color: "#FFFFFF" },
   17: { background: "#003C5C", color: "#F9E000" },
-  76: { background: "#FFFF50", color: "#0061EB" },
 };
 
 const lineTypes = {
@@ -11,7 +10,6 @@ const lineTypes = {
   3: "images/traffic/tram-front.svg",
   5: "images/traffic/tram-front.svg",
   17: "images/traffic/bus.svg",
-  76: "images/traffic/bus.svg",
 };
 
 /* Omvandlar datum formatet till text och rätt antal siffror*/
@@ -40,7 +38,7 @@ function renderTrafficLines(container, lines, showIcon = false) {
 
       trafficIcon.classList.add("traffic-icon");
       trafficIcon.src = lineTypes[line];
-      trafficIcon.alt = line === "17" || line === "76" ? "Buss" : "Spårvagn";
+      trafficIcon.alt = line === "17" ? "Buss" : "Spårvagn";
 
       container.appendChild(trafficIcon);
     }
