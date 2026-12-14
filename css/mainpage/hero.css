@@ -7,6 +7,7 @@
   background-color: var(--color-green-dark);
   border-radius: 10px;
   overflow: hidden;
+  animation: fadeIn 1s ease-in;
 }
 
 .hero-content img {
@@ -115,5 +116,13 @@
 @media screen and (min-width: 1200px) {
   .hero-content-text h2 {
     font-size: 56px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  } to {
+    opacity: 100%;
   }
 }

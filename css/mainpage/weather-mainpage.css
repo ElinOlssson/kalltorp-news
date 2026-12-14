@@ -3,6 +3,7 @@
   background-color: var(--color-surface);
   margin: 20px 8px;
   border-radius: 10px;
+  animation: fadeIn 1s ease-in;
 }
 
 .weather-content {
@@ -83,5 +84,13 @@
   }
   .main-right-weather:hover {
     cursor: pointer;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0
+  } to {
+    opacity: 100%;
   }
 }
