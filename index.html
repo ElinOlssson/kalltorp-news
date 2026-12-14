@@ -95,7 +95,8 @@
           </section>
           <section class="main-right-traffic">
             <h2>Trafikläget</h2>
-            <p>Spårvagnar i närområdet</p>
+            <p>Kollektivtrafiken i närområdet</p>
+            <div class="traffic-monitored-lines"></div>
             <h3>Pågående störningar</h3>
             <div class="traffic-ongoing"></div>
 
@@ -103,13 +104,19 @@
             <div class="traffic-planned"></div>
             <template class="traffic-template">
               <div class="traffic-row">
-                <div class="traffic-lines"></div>
-                <p class="traffic-status"></p>
-                <p class="traffic-startTime"></p>
-                <p class="traffic-endTime"></p>
+                <div class="traffic-top">
+                  <div class="traffic-lines"></div>
+                  <p class="traffic-status"></p>
+                </div>
+
+                <p class="traffic-description"></p>
+
+                <div class="traffic-time">
+                  <p class="traffic-startTime"></p>
+                  <p class="traffic-endTime"></p>
+                </div>
               </div>
             </template>
-            <a href="traffic.html">Visa alla trafikstörningar</a>
           </section>
           <section class="main-right-police">
             <div class="police-top">

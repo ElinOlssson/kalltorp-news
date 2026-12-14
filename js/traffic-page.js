@@ -12,6 +12,39 @@ const lineTypes = {
   17: "images/traffic/bus.svg",
 };
 
+function formatTrafficDate(date) {
+  return new Date(date).toLocaleString("sv-SE", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function renderTrafficLines(container, lines, showIcon = false) {
+  for (const line of lines) {
+    const trafficLine = document.createElement("span");
+
+    trafficLine.classList.add("traffic-line");
+    trafficLine.dataset.line = line;
+    trafficLine.textContent = line;
+    trafficLine.style.backgroundColor = lineStyles[line].background;
+    trafficLine.style.color = lineStyles[line].color;
+
+    if (showIcon) {
+      const trafficIcon = document.createElement("img");
+
+      trafficIcon.classList.add("traffic-icon");
+      trafficIcon.src = lineTypes[line];
+      trafficIcon.alt = line === "17" ? "Buss" : "Spårvagn";
+
+      container.appendChild(trafficIcon);
+    }
+
+    container.appendChild(trafficLine);
+  }
+}
+
 async function getTrafficPage() {
   const data = await getTraffic();
 
@@ -53,26 +86,12 @@ async function getTrafficPage() {
   for (const { lines, disruption } of allDisruptions) {
     const row = trafficTemplate.content.cloneNode(true);
     row.querySelector(".traffic-status").textContent = disruption.severity;
-    row.querySelector(".traffic-startTime").textContent = disruption.startTime;
-    row.querySelector(".traffic-endTime").textContent = disruption.endTime;
+    row.querySelector(".traffic-description").textContent = disruption.description;
+    row.querySelector(".traffic-startTime").textContent = formatTrafficDate(disruption.startTime);
+    row.querySelector(".traffic-endTime").textContent = formatTrafficDate(disruption.endTime);
     const trafficLines = row.querySelector(".traffic-lines");
 
-    for (const line of lines) {
-      const trafficLine = document.createElement("span");
-      trafficLine.classList.add("traffic-line");
-
-      trafficLine.textContent = line;
-      trafficLine.style.backgroundColor = lineStyles[line].background;
-      trafficLine.style.color = lineStyles[line].color;
-
-      const trafficIcon = document.createElement("img");
-
-      trafficIcon.classList.add("traffic-icon");
-      trafficIcon.src = lineTypes[line];
-      trafficIcon.alt = line === "17" ? "Buss" : "Spårvagn";
-      trafficLines.appendChild(trafficIcon);
-      trafficLines.appendChild(trafficLine);
-    }
+    renderTrafficLines(trafficLines, lines, true);
     const startTime = new Date(disruption.startTime);
     if (startTime <= realTime) {
       ongoingContainer.appendChild(row);
@@ -88,4 +107,8 @@ async function getTrafficPage() {
     plannedContainer.textContent = "Inga planerade trafikstörningar";
   }
 }
+const monitoredLines = document.querySelector(".traffic-monitored-lines");
+
+renderTrafficLines(monitoredLines, Object.keys(lineStyles));
+
 getTrafficPage();

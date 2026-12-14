@@ -136,8 +136,10 @@
 }
 
 .weatherpage-date {
-  width: 180px;
+  width: 200px;
+  flex-shrink: 0;
   text-align: center;
+  white-space: nowrap;
 }
 
 .weatherpage-date::first-letter {

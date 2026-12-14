@@ -62,8 +62,7 @@ eller om det har gått mer än 15 minuter sen datan hämtades. */
   function renderDate(data) {
     const selectedDate = new Date(data.hourly.time[selectedDay * 24]);
     const date = selectedDate.toLocaleDateString("sv-SE", {
-      day: "numeric",
-      month: "long",
+      day: "numeric", month: "long",
     });
 
     const weekday = selectedDate.toLocaleDateString("sv-SE", {
