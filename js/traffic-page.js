@@ -3,6 +3,7 @@ const lineStyles = {
   3: { background: "#0081C3", color: "#FFFFFF" },
   5: { background: "#EF3E42", color: "#FFFFFF" },
   17: { background: "#003C5C", color: "#F9E000" },
+  76: { background: "#FFFF50", color: "#0061EB" },
 };
 
 const lineTypes = {
@@ -10,8 +11,10 @@ const lineTypes = {
   3: "images/traffic/tram-front.svg",
   5: "images/traffic/tram-front.svg",
   17: "images/traffic/bus.svg",
+  76: "images/traffic/bus.svg",
 };
 
+/* Omvandlar datum formatet till text och rätt antal siffror*/
 function formatTrafficDate(date) {
   return new Date(date).toLocaleString("sv-SE", {
     day: "numeric",
@@ -21,6 +24,7 @@ function formatTrafficDate(date) {
   });
 }
 
+/*hämtar kollektivlinjes styling och innehåll och hämtar icon för buss eller spårvagn */
 function renderTrafficLines(container, lines, showIcon = false) {
   for (const line of lines) {
     const trafficLine = document.createElement("span");
@@ -36,7 +40,7 @@ function renderTrafficLines(container, lines, showIcon = false) {
 
       trafficIcon.classList.add("traffic-icon");
       trafficIcon.src = lineTypes[line];
-      trafficIcon.alt = line === "17" ? "Buss" : "Spårvagn";
+      trafficIcon.alt = line === "17" || line === "76" ? "Buss" : "Spårvagn";
 
       container.appendChild(trafficIcon);
     }
@@ -45,8 +49,16 @@ function renderTrafficLines(container, lines, showIcon = false) {
   }
 }
 
+/* Byter ut severity beskrivning till mer passande */
+const severityDescriptions = {
+  slight: "Mindre störning",
+  normal: "Trafikstörning",
+};
+
 async function getTrafficPage() {
   const data = await getTraffic();
+
+  console.log(data);
 
   const ongoingContainer = document.querySelector(".traffic-ongoing");
   const plannedContainer = document.querySelector(".traffic-planned");
@@ -78,17 +90,26 @@ async function getTrafficPage() {
     }
   }
 
+
+  /*sorterar pågående störningar till senaste först och kommande störningar till närmaste*/
   allDisruptions.sort((a, b) => {
-    let earliestFirst = new Date(a.disruption.startTime) - new Date(b.disruption.startTime);
-    return earliestFirst;
+    const startA = new Date(a.disruption.startTime);
+    const startB = new Date(b.disruption.startTime);
+
+    if (startA <= realTime && startB <= realTime) {
+      return startB - startA;
+    }
+
+    return startA - startB;
   });
 
   for (const { lines, disruption } of allDisruptions) {
     const row = trafficTemplate.content.cloneNode(true);
-    row.querySelector(".traffic-status").textContent = disruption.severity;
+    row.querySelector(".traffic-status").textContent = severityDescriptions[disruption.severity] || disruption.severity;
     row.querySelector(".traffic-description").textContent = disruption.description;
     row.querySelector(".traffic-startTime").textContent = formatTrafficDate(disruption.startTime);
     row.querySelector(".traffic-endTime").textContent = formatTrafficDate(disruption.endTime);
+    row.querySelector(".traffic-title").textContent = disruption.title;
     const trafficLines = row.querySelector(".traffic-lines");
 
     renderTrafficLines(trafficLines, lines, true);
