@@ -39,7 +39,7 @@
   min-height: 380px;
   max-height: 600px;
   scroll-snap-align: start;
-  background-color: var(--color-accent);
+  background-color: var(--color-green-dark);
   color: var(--color-text-light);
   border-radius: 10px;
   overflow: hidden;
@@ -69,13 +69,14 @@
 
 @media screen and (min-width: 1024px) {
   .article_heading {
-    justify-content: space-between;
-    margin: 20px 20px 10px 5px;
-    align-items: baseline;
+    justify-content: center;
+    margin: 10px 20px 5px 5px;
   }
 
   .article_heading h2 {
-    font-size: 32px;
+    font-size: 24px;
+    font-family: var(--font-heading-playfair);
+    font-weight: 800;
   }
 
   .more-news {

@@ -1,0 +1,21 @@
+.main-right-police {
+  display: none;
+}
+
+@media screen and (min-width: 780px) {
+  .main-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .main-right-police {
+    display: block;
+    flex-grow: 1;
+    margin: 0 25px 70px 0;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: var(--color-accent);
+    color: var(--color-text-light);
+    animation: fadeIn 1s ease-in;
+  }
+}

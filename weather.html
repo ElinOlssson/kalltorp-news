@@ -1,21 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="sv">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Kålltorpsbladet | Vädret</title>
     <link rel="stylesheet" href="css/import.css" />
     <script src="js/header.js" defer></script>
     <script src="js/weather-api.js" defer></script>
     <script src="js/weather-page.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap"
       rel="stylesheet"
@@ -25,12 +21,13 @@
     <div class="header"></div>
     <main>
       <div class="weatherpage-main">
+        <h1 class="visually-hidden">Vädret i Kålltorp</h1>
         <div class="weatherpage-navigation">
-          <button class="weatherpage-previous">←</button>
+          <button class="weatherpage-previous" aria-label="Föregående dag">←</button>
 
           <select class="weatherpage-date" aria-label="Välj prognosdag"></select>
 
-          <button class="weatherpage-next">→</button>
+          <button class="weatherpage-next" aria-label="Nästa dag">→</button>
         </div>
         <section class="weatherpage-current">
           <p class="weatherpage-current_now"></p>
@@ -82,8 +79,8 @@
 
           <div class="weatherpage-forecast"></div>
           <div class="weatherpage-navigation" id="bottom-buttons">
-            <button class="weatherpage-previous">←</button>
-            <button class="weatherpage-next">→</button>
+            <button class="weatherpage-previous" aria-label="Föregående dag">←</button>
+            <button class="weatherpage-next" aria-label="Nästa dag">→</button>
           </div>
         </section>
       </div>
@@ -93,10 +90,10 @@
       <p>Din lokala nyhetskälla i Kålltorp med omnejd.</p>
       <nav class="footer-navigation">
         <a href="index.html">Startsida</a>
-        <a href="news.html">Nyheter</a>
+        <a href="#">Nyheter</a>
         <a href="weather.html">Väder</a>
-        <a href="traffic.html">Trafik</a>
-        <a href="contact.html">Kontakt</a>
+        <a href="#">Trafik</a>
+        <a href="#">Kontakt</a>
       </nav>
       <div class="footer-bottom">
         <p>© 2026 Kålltorpsbladet. Alla rättigheter förbehållna.</p>
