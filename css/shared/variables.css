@@ -18,6 +18,9 @@ body {
   --color-accent: #464f35;
   --color-green-dark: #2c3822;
   --color-green-light: #d8dcb6;
+  --color-yellow: rgb(145, 142, 0);
+  --color-orange: rgb(215, 69, 69);
+
 
   /* Text colors */
   --color-text: #111111;
