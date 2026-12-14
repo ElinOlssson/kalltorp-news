@@ -7,6 +7,7 @@
   background-color: var(--color-green-dark);
   border-radius: 10px;
   overflow: hidden;
+  animation: fadeIn 1s ease-in;
 }
 
 .hero-content img {
@@ -45,7 +46,7 @@
   color: var(--color-row);
 }
 
-.hero-content-text button {
+.hero-content-text a {
   display: block;
   align-self: flex-start;
   font-size: 13px;
@@ -55,6 +56,9 @@
   border: 1px solid var(--color-boarder);
   border-radius: 5px;
   margin-top: 5px;
+  text-align: center;
+  font-family: var(--font-body-inter);
+  text-decoration: none;
 }
 
 @media screen and (min-width: 1024px) {
@@ -100,14 +104,14 @@
     color: var(--color-text-light);
   }
 
-  .hero-content-text button {
+  .hero-content-text a {
     width: 30%;
     padding: 7px 10px 7px 5px;
     background-color: var(--color-accent);
     border-radius: 8px;
   }
 
-  .hero-content-text button:hover {
+  .hero-content-text a:hover {
     background-color: var(--color-green-dark);
   }
 }
@@ -115,5 +119,13 @@
 @media screen and (min-width: 1200px) {
   .hero-content-text h2 {
     font-size: 56px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  } to {
+    opacity: 100%;
   }
 }

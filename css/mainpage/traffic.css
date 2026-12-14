@@ -4,6 +4,7 @@
   padding: 20px;
   background-color: var(--color-green-dark);
   color: var(--color-text-light);
+  animation: fadeIn 1s ease-in;
 }
 
 .traffic-line {
@@ -117,8 +118,17 @@
 }
 
 @media screen and (min-width: 1024px) {
+
   .main-right-traffic {
-    margin-right: 25px;
-    margin-left: 0;
+    margin: 0 25px 0px 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 100%;
   }
 }
