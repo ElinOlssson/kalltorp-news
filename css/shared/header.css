@@ -1,4 +1,3 @@
-@import url("variables.css");
 
 /*header mobile first*/
 
@@ -24,9 +23,8 @@
   align-items: center;
   gap: 80px;
   border-top: 0.5px solid var(--color-boarder);
-  border-bottom: none;
   margin: 0px 20px;
-  padding-top: 0px;
+  padding-top: 0;
   padding-bottom: 10px;
   padding-right: 10px;
   color: var(--color-text-brown);
@@ -46,16 +44,13 @@
 @media screen and (min-width: 1024px) {
   .header-top {
     display: block;
-    margin-top: 20px;
   }
   .header-top_heading {
     font-size: 64px;
   }
 
   .header-middle {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
     gap: 15px;
     border-top: 1px solid var(--color-boarder);
     border-bottom: 1px solid var(--color-boarder);
@@ -69,7 +64,6 @@
   .header-middle_category {
     display: block;
     font-family: var(--font-body-inter);
-    font-size: 16px;
     font-weight: 600;
     color: var(--color-text-brown);
     text-decoration: none;

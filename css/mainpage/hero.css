@@ -1,11 +1,9 @@
 .main-section {
-  display: block;
-  margin: 0px;
+  margin: 0;
 }
 .hero-content {
   position: relative;
-  margin-left: 8px;
-  margin-right: 8px;
+  margin-inline: 8px;
   background-color: var(--color-green-dark);
   border-radius: 10px;
   overflow: hidden;
@@ -19,14 +17,13 @@
 .hero-content-text {
   display: flex;
   flex-direction: column;
-  position: static;
   padding: 20px;
   gap: 12px;
 }
 
 .hero-content-text_title {
   font-family: var(--font-body-inter);
-  color: #d0bc9d;
+  color: var(--color-text-light);
   font-weight: 500;
   font-size: 11px;
   text-transform: uppercase;
@@ -45,18 +42,17 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.6;
-  color: #e2ddd4;
+  color: var(--color-row);
 }
 
 .hero-content-text button {
   display: block;
   align-self: flex-start;
-  width: auto;
   font-size: 13px;
   background-color: transparent;
   padding: 10px 18px;
   color: var(--color-text-light);
-  border: 1px solid #c5c0b7;
+  border: 1px solid var(--color-boarder);
   border-radius: 5px;
   margin-top: 5px;
 }
@@ -65,7 +61,7 @@
   .main-section {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    margin: 0px 0px 0px 25px;
+    margin-left: 25px;
     gap: 20px;
   }
   .hero-content {
@@ -77,7 +73,6 @@
 
   .hero-content-text_title {
     font-size: 16px;
-    font-weight: 500;
     color: var(--color-text-light);
     text-transform: none;
     letter-spacing: 0;
@@ -102,22 +97,18 @@
     margin-top: 10px;
     font-size: 16px;
     font-weight: 300;
-    color: white;
+    color: var(--color-text-light);
   }
 
   .hero-content-text button {
-    display: block;
     width: 30%;
     padding: 7px 10px 7px 5px;
     background-color: var(--color-accent);
-    color: var(--color-text-light);
     border-radius: 8px;
   }
 
   .hero-content-text button:hover {
-    display: block;
     background-color: var(--color-green-dark);
-    color: var();
   }
 }
 

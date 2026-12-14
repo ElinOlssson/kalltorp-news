@@ -16,9 +16,8 @@ body {
   /*Brand color*/
   --color-primary: #162014;
   --color-accent: #1f1710;
+  --color-current: #4d5c56;
   --color-green-dark: #2c3822;
-  --color-green-light: #d8dcb6;
-  --color-yellow: rgb(145, 142, 0);
   --color-orange: rgb(191, 141, 35);
 
 
@@ -29,6 +28,7 @@ body {
 
   /*Border color */
   --color-boarder: #b7b9ac;
+  --color-row: #e2ddd4;
 
   /* Fonts */
   --font-heading-playfair: "Playfair Display", serif;

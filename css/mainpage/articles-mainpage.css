@@ -23,7 +23,6 @@
 
 .article_cards {
   display: flex;
-  justify-content: flex-start;
   overflow-x: auto;
   gap: 10px;
   scroll-snap-type: x mandatory;
@@ -70,23 +69,17 @@
 
 @media screen and (min-width: 1024px) {
   .article_heading {
-    display: flex;
     justify-content: space-between;
     margin: 20px 20px 10px 5px;
     align-items: baseline;
   }
 
   .article_heading h2 {
-    font-family: var(--font-heading-playfair);
     font-size: 32px;
   }
 
   .more-news {
-    display: block;
-    font-family: var(--font-body-inter);
     font-size: 16px;
-    color: var(--color-primary);
-    text-align: end;
   }
 
   .more-news:hover {
@@ -100,7 +93,6 @@
   .article_cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    justify-content: space-between;
     overflow: visible;
     scroll-snap-type: none;
     gap: 20px;
@@ -108,25 +100,9 @@
   }
 
   .article_card {
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    gap: 10px;
     width: 100%;
     transition:
       box-shadow 0.2s ease,
       transform 0.2s ease;
-    min-height: 380px;
-    max-height: 600px;
-    background-color: var(--color-accent);
-    color: var(--color-text-light);
-    border-radius: 10px;
-    padding: 5px;
-  }
-
-  .article_card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    cursor: pointer;
   }
 }

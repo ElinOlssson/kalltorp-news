@@ -1,5 +1,6 @@
+// Hanterar väderprognosen, navigeringen och cachningen på vädersidan
 function weatherPage() {
-  /*current section*/
+  /*Hämtar HTML-element för aktuellt väder*/
   const currentNow = document.querySelector(".weatherpage-current_now");
   const currentTemperature = document.querySelector(".weatherpage-current_temperature");
   const currentIcon = document.querySelector(".weatherpage-current_icon");
@@ -7,23 +8,26 @@ function weatherPage() {
   const currentPrecipitation = document.querySelector(".weatherpage-current_precipitation");
   const currentWind = document.querySelector(".weatherpage-current_wind_speed");
 
-  /*rest of the days weatherdata*/
+  /*Hämtar HTML-element för väderprognosen*/
   const weatherContainer = document.querySelector(".weatherpage-forecast");
   const weatherTemplate = document.querySelector(".weatherpage-template");
   const weatherDate = document.querySelector(".weatherpage-date");
 
-  /*next/previousday weatherdata*/
+  /*Hämtar navigeringsknappar*/
   const next = document.querySelectorAll(".weatherpage-next");
   const current = document.querySelector(".weatherpage-current");
   const previous = document.querySelectorAll(".weatherpage-previous");
 
   let selectedDay = 0;
 
+  // Sparar API-data, hämtningstid och genererad HTML för varje dag
   let cachedData = {};
   let lastFetched = {};
   let weatherCache = {};
+  // skapar tid: 15min i variabeln
   const cacheTime = 15 * 60 * 1000;
 
+  // Skapar alternativ i dropdown-menyn för de kommande sju dagarna
   function createDateOptions() {
     for (let i = 0; i < 7; i++) {
       const selectedDate = new Date();
@@ -67,6 +71,7 @@ eller om det har gått mer än 15 minuter sen datan hämtades. */
 
       cachedData[selectedDay] = await getWeatherData(date, date);
       lastFetched[selectedDay] = Date.now();
+      // Tar bort tidigare sparad HTML när ny API-data har hämtats
       delete weatherCache[selectedDay];
     } else {
       console.log("Använder sparad API-data");
@@ -99,7 +104,7 @@ eller om det har gått mer än 15 minuter sen datan hämtades. */
     renderWeather();
   });
 
-  /*funktion för att visa rätt datum och veckodag beroende på vilken dag man har navigerat till*/
+  /*Uppdaterar dropdown-menyn så att den visar den valda dagen */
   function renderDate() {
     weatherDate.value = selectedDay;
   }
@@ -110,6 +115,7 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
       weatherContainer.innerHTML = weatherCache[selectedDay];
       return;
     }
+    //skapar en väderrad för varje timme
     for (let i = startIndex; i < endIndex; i++) {
       const row = weatherTemplate.content.cloneNode(true);
       row.querySelector(".weatherpage-hour").textContent = data.hourly.time[i].slice(11, 16);
@@ -120,10 +126,11 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
       row.querySelector(".weatherpage_wind_speed").textContent = Math.round(data.hourly.wind_speed_10m[i]) + "m/s";
       weatherContainer.appendChild(row);
     }
+    //Sparar den genererade HTML-koden för den valda dagen
     weatherCache[selectedDay] = weatherContainer.innerHTML;
   }
 
-  /* fetch weatherToday data*/
+  /* Hämta dagens data*/
   async function weatherToday() {
     const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
@@ -142,15 +149,15 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
     currentDescription.textContent = weatherDescriptions[data.current.weather_code];
     currentWind.textContent = Math.round(data.current.wind_speed_10m) + "m/s";
     currentPrecipitation.textContent = data.current.precipitation + "mm";
-
+    //hittar index för kommande timme
     const nextHourIndex = data.hourly.time.findIndex((time) => time > data.current.time);
-
+    //hittar dagens återstående timmar om det finns några
     if (nextHourIndex !== -1) {
       renderWeatherRows(data, nextHourIndex, data.hourly.time.length);
     }
   }
 
-  /*function för att hämta innehåll för alla veckodagar */
+  /*Visar timprognosen för en vald kommande dag */
   async function weatherWeekDays() {
     const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
@@ -171,6 +178,7 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
     renderWeatherRows(data, startIndex, endIndex);
   }
 
+  // Avgör vilken väderprognos som ska visas utifrån vald dag
   async function renderWeather() {
     try {
       if (selectedDay === 0) {
@@ -178,11 +186,10 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
       } else {
         await weatherWeekDays();
       }
+      //felhantering
     } catch (error) {
       console.error(error);
-
       current.style.display = "none";
-
       weatherContainer.textContent = "Det gick inte att hämta väderinformationen. Försök igen senare.";
     }
   }

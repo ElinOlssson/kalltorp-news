@@ -66,6 +66,7 @@ const weatherCodesNight = {
   2: "partly-cloudy-night.svg",
 };
 
+//kollar om det är natt och isåfall vilken nattikon. 
 function weatherIconDayOrNight(weatherCode, is_day) {
   if (is_day === 0 && weatherCodesNight[weatherCode]) {
     return weatherCodesNight[weatherCode];
@@ -74,6 +75,7 @@ function weatherIconDayOrNight(weatherCode, is_day) {
   }
 }
 
+/* Hämtar api data sen när jag kallar på funktionen skickar jag in datum så den hämtar api datan för den dagen. Om inga datum anges hämtas väderdata för idag och imorgon. */
 async function getWeatherData(startDate, endDate) {
   let url =
     "https://api.open-meteo.com/v1/forecast?latitude=57.71747&longitude=12.02439&hourly=temperature_2m,weather_code,precipitation_probability,is_day,precipitation,wind_speed_10m,wind_direction_10m,apparent_temperature,wind_gusts_10m&models=best_match&current=weather_code,temperature_2m,precipitation,is_day,wind_speed_10m&timezone=auto&wind_speed_unit=ms";

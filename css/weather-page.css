@@ -1,3 +1,4 @@
+
 .weatherpage-main {
   justify-content: center;
   margin-top: 50px;
@@ -11,7 +12,7 @@
 }
 
 .weatherpage-current {
-  background-color: #dbe2df;
+  background-color: var(--color-surface);
   border-radius: 12px;
   margin: 30px 10px;
   padding: 20px;
@@ -22,7 +23,7 @@
   font-size: 14px;
   font-weight: 400;
   text-transform: uppercase;
-  color: #4d5c56;
+  color: var(--color-current);
   margin-bottom: 15px;
 }
 
@@ -76,7 +77,7 @@
 
 .weather-current-label {
   font-size: 16px;
-  color: #4d5c56;
+  color: var(--color-current);
 }
 
 .weatherpage-current_precipitation,
@@ -94,7 +95,7 @@
   grid-template-columns: repeat(5, 1fr);
   align-items: center;
   justify-items: center;
-  border-bottom: 1px solid #e2ddd4;
+  border-bottom: 1px solid var(--color-row);
   font-family: var(--font-body-inter);
 }
 
@@ -124,9 +125,9 @@
   font-family: var(--font-body-inter);
   font-size: 12px;
   font-weight: 500;
-  color: #4d5c56;
+  color: var(--color-current);
   padding: 15px 0;
-  border-bottom: 1px solid #c5c0b7;
+  border-bottom: 1px solid var(--color-boarder);
 }
 
 #bottom-buttons {
@@ -146,14 +147,6 @@
   color: inherit;
   cursor: pointer;
   padding: 8px;
-}
-
-.weatherpage-date::first-letter {
-  text-transform: uppercase;
-}
-
-.weatherpage-hour {
-  font-family: var(--font-body-inter);
 }
 
 @media screen and (min-width: 1024px) {
@@ -201,9 +194,7 @@
   }
 
   .current-container {
-    display: grid;
     grid-template-columns: auto auto;
-    align-items: center;
     justify-content: center;
     gap: 280px;
   }
@@ -212,7 +203,6 @@
   }
 
   .weatherpage-date {
-    font-family: var(--font-body-inter);
     font-size: 28px;
     width: 330px;
   }

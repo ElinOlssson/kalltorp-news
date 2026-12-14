@@ -1,3 +1,4 @@
+/*färger för varje kollektivtrafiklinje*/
 const lineStyles = {
   1: { background: "#FFFFFF", color: "#003C5C" },
   3: { background: "#0081C3", color: "#FFFFFF" },
@@ -5,6 +6,7 @@ const lineStyles = {
   17: { background: "#003C5C", color: "#F9E000" },
 };
 
+/* ikoner för bussar och spårvagnar */
 const lineTypes = {
   1: "images/traffic/tram-front.svg",
   3: "images/traffic/tram-front.svg",
@@ -12,7 +14,7 @@ const lineTypes = {
   17: "images/traffic/bus.svg",
 };
 
-/* Omvandlar datum formatet till text och rätt antal siffror*/
+/* Omvandlar datum formatet till svenskt format och rätt antal siffror*/
 function formatTrafficDate(date) {
   return new Date(date).toLocaleString("sv-SE", {
     day: "numeric",
@@ -22,7 +24,7 @@ function formatTrafficDate(date) {
   });
 }
 
-/*hämtar kollektivlinjes styling och innehåll och hämtar icon för buss eller spårvagn */
+/*Skapar linjenummer med tillhörande färg och hämtar icon för buss eller spårvagn */
 function renderTrafficLines(container, lines, showIcon = false) {
   for (const line of lines) {
     const trafficLine = document.createElement("span");
@@ -47,13 +49,14 @@ function renderTrafficLines(container, lines, showIcon = false) {
   }
 }
 
-/* Byter ut severity beskrivning till mer passande */
+/* översätter severity beskrivning till svenska */
 const severityDescriptions = {
   slight: "Mindre störning",
   normal: "Trafikstörning",
   severe: "Allvarlig störning",
 };
 
+/* Hämtar, filtrerar, sorterar och visar trafikstörningar */
 async function getTrafficPage() {
   try {
     const data = await getTraffic();
@@ -64,27 +67,27 @@ async function getTrafficPage() {
 
     const realTime = new Date();
 
-    const displayedDisruptions = [];
+    /* Samlar alla aktuella och planerade trafikstörningar */
     const allDisruptions = [];
 
+    /* Loopar igenom alla linjer och deras trafikstörningar*/
     for (const [line, disruptions] of Object.entries(data)) {
       for (const disruption of disruptions) {
         const endTime = new Date(disruption.endTime);
 
+        /* hoppar över trafikstörningar som har avslutats*/
         if (endTime <= realTime) {
           continue;
         }
 
-        if (displayedDisruptions.includes(disruption.situationNumber)) {
-          const existingDisruption = allDisruptions.find((item) => item.disruption.situationNumber === disruption.situationNumber);
+        /* Kontrollerar om trafikstörningen redan finns i arrayen */
+        const existingDisruption = allDisruptions.find((item) => item.disruption.situationNumber === disruption.situationNumber);
 
+        if (existingDisruption) {
           existingDisruption.lines.push(line);
-
-          continue;
+        } else {
+          allDisruptions.push({ lines: [line], disruption });
         }
-
-        displayedDisruptions.push(disruption.situationNumber);
-        allDisruptions.push({ lines: [line], disruption: disruption });
       }
     }
 
@@ -100,6 +103,7 @@ async function getTrafficPage() {
       return startA - startB;
     });
 
+    // Skapar en HTML-rad för varje trafikstörning
     for (const { lines, disruption } of allDisruptions) {
       const row = trafficTemplate.content.cloneNode(true);
       row.querySelector(".traffic-status").textContent = severityDescriptions[disruption.severity] || disruption.severity;
@@ -109,6 +113,7 @@ async function getTrafficPage() {
       row.querySelector(".traffic-title").textContent = disruption.title;
       const trafficLines = row.querySelector(".traffic-lines");
 
+      /* delar upp störningarna i pågående och planerade */
       renderTrafficLines(trafficLines, lines, true);
       const startTime = new Date(disruption.startTime);
       if (startTime <= realTime) {
@@ -123,7 +128,7 @@ async function getTrafficPage() {
 
     if (plannedContainer.children.length === 0) {
       plannedContainer.textContent = "Inga planerade trafikstörningar";
-    }
+    } //felhantering
   } catch (error) {
     console.error(error);
 
@@ -138,6 +143,7 @@ async function getTrafficPage() {
     `;
   }
 }
+// Visar vilka kollektivtrafiklinjer som bevakas
 const monitoredLines = document.querySelector(".traffic-monitored-lines");
 
 renderTrafficLines(monitoredLines, Object.keys(lineStyles));

@@ -1,18 +1,20 @@
+// Hämtar och visar aktuellt väder samt de tre kommande timmarna
 async function getWeatherMainpage() {
   try {
     const data = await getWeatherData();
-
     const temperatures = document.querySelectorAll(".weather-current_temperature, .weather-time_temperature");
 
-    const startIndex = data.hourly.time.findIndex((time) => {
+    // Hittar index för nästkommande timme
+    const nextHourIndex = data.hourly.time.findIndex((time) => {
       return time > data.current.time;
     });
 
+    // Visar aktuell temperatur och temperaturen för kommande timmar
     temperatures.forEach((temperature, index) => {
       if (index === 0) {
         temperature.textContent = Math.round(data.current.temperature_2m) + "°";
       } else {
-        temperature.textContent = Math.round(data.hourly.temperature_2m[startIndex + index - 1]) + "°";
+        temperature.textContent = Math.round(data.hourly.temperature_2m[nextHourIndex + index - 1]) + "°";
       }
     });
 
@@ -22,29 +24,28 @@ async function getWeatherMainpage() {
       if (index === 0) {
         hour.textContent = "Just nu";
       } else {
-        hour.textContent = data.hourly.time[startIndex + index - 1].slice(11, 16);
+        hour.textContent = data.hourly.time[nextHourIndex + index - 1].slice(11, 16);
       }
     });
-    console.log(temperatures.length);
-    console.log(hours.length);
 
     const icons = document.querySelectorAll(".weather-current_icon, .weather-time_icon");
 
+    // Visar väderikoner utifrån väderkod och om det är dag eller natt
     icons.forEach((icon, index) => {
       if (index === 0) {
         icon.src = "images/weather/" + weatherIconDayOrNight(data.current.weather_code, data.current.is_day);
       } else {
-        icon.src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[startIndex + index - 1], data.hourly.is_day[startIndex + index - 1]);
+        icon.src = "images/weather/" + weatherIconDayOrNight(data.hourly.weather_code[nextHourIndex + index - 1], data.hourly.is_day[nextHourIndex + index - 1]);
       }
     });
 
+    // Hämtar och visar den svenska beskrivningen för aktuell väderkod
     const description = document.querySelector(".weather-current_description");
     description.textContent = weatherDescriptions[data.current.weather_code];
+    //Felhantering
   } catch (error) {
     console.error(error);
-
     const weatherContainer = document.querySelector(".main-right-weather");
-
     weatherContainer.innerHTML = `
       <p class="weather-error">
         Det gick inte att hämta väderinformationen.
@@ -57,7 +58,7 @@ async function getWeatherMainpage() {
 getWeatherMainpage();
 
 const weatherSite = document.querySelector(".main-right-weather");
-
+// Navigerar till vädersidan när besökaren klickar på vädersektionen
 weatherSite.addEventListener("click", () => {
   window.location.href = "weather.html";
 });
