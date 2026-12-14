@@ -16,8 +16,9 @@
   font-size: 12px;
   color: var(--color-primary);
   text-decoration: none;
-  margin-top: 20px;
+  margin-top: 10px;
   margin-bottom: 30px;
+  margin-right: 10px;
   text-align: end;
 }
 
@@ -48,16 +49,24 @@
 
 .article_card p {
   padding-left: 10px;
+  font-weight: 400;
+  font-size: 12px;
   color: var(--color-orange);
+  font-family: var(--font-body-inter);
 }
 
 .article_card h3 {
   padding-left: 10px;
+  font-family: var(--font-body-inter);
+  font-weight: 500;
 }
 
 .article_date {
   display: flex;
   padding-left: 10px;
+  font-family: var(--font-body-inter);
+  font-weight: 300;
+  font-size: 14px;
 }
 
 .article_card img {
@@ -69,14 +78,15 @@
 
 @media screen and (min-width: 1024px) {
   .article_heading {
-    justify-content: center;
+    justify-content: space-between;
     margin: 10px 20px 5px 5px;
   }
 
   .article_heading h2 {
-    font-size: 24px;
     font-family: var(--font-heading-playfair);
-    font-weight: 800;
+    font-size: 24px;
+    font-weight: 700;
+    font-style: normal;
   }
 
   .more-news {
