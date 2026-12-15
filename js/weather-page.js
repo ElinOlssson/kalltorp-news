@@ -18,55 +18,26 @@ function weatherPage() {
   const current = document.querySelector(".weatherpage-current");
   const previous = document.querySelectorAll(".weatherpage-previous");
 
+  //vilken dag vi är på
   let selectedDay = 0;
 
   // Sparar API-data, hämtningstid och genererad HTML för varje dag
   let cachedData = {};
   let lastFetched = {};
   let weatherCache = {};
-  // skapar tid: 15min i variabeln
+
+  // Bestämmer hur länge cachad data är giltig (15 minuter)
   const cacheTime = 15 * 60 * 1000;
 
-  // Skapar alternativ i dropdown-menyn för de kommande sju dagarna
-  function createDateOptions() {
-    for (let i = 0; i < 7; i++) {
-      const selectedDate = new Date();
-      selectedDate.setDate(selectedDate.getDate() + i);
-
-      const date = selectedDate.toLocaleDateString("sv-SE", {
-        day: "numeric",
-        month: "long",
-      });
-
-      const weekday = selectedDate.toLocaleDateString("sv-SE", {
-        weekday: "long",
-      });
-
-      const option = document.createElement("option");
-      option.value = i;
-
-      if (i === 0) {
-        option.textContent = "Idag, " + date;
-      } else if (i === 1) {
-        option.textContent = "Imorgon, " + date;
-      } else {
-        option.textContent = weekday + ", " + date;
-      }
-
-      weatherDate.appendChild(option);
-    }
-  }
-
-  createDateOptions();
-
-  /* Hämtar ny data om den valda dagen inte har besökts tidigare
-eller om det har gått mer än 15 minuter sen datan hämtades. */
+  // Hämtar väderdata för den valda dagen och återanvänder cachad data om den är yngre än 15 minuter
   async function getCachedWeather() {
     if (cachedData[selectedDay] === undefined || Date.now() - lastFetched[selectedDay] >= cacheTime) {
       console.log("Hämtar ny data från API");
+      // Beräknar datumet för den valda dagen utifrån dagens datum
       const selectedDate = new Date();
       selectedDate.setDate(selectedDate.getDate() + selectedDay);
 
+      //Omvandlar datumet till rätt format
       const date = selectedDate.toLocaleDateString("sv-SE");
 
       cachedData[selectedDay] = await getWeatherData(date, date);
@@ -79,37 +50,7 @@ eller om det har gått mer än 15 minuter sen datan hämtades. */
     return cachedData[selectedDay];
   }
 
-  /* Knappar för navigering*/
-  /* Går tillbaka en dag om användaren inte redan är på dagens datum */
-  previous.forEach((button) => {
-    button.addEventListener("click", () => {
-      if (selectedDay > 0) {
-        selectedDay--;
-        renderWeather();
-      }
-    });
-  });
-  /* Går framåt en dag om användaren inte redan är på sista dagen */
-  next.forEach((button) => {
-    button.addEventListener("click", () => {
-      if (selectedDay < 6) {
-        selectedDay++;
-        renderWeather();
-      }
-    });
-  });
-
-  weatherDate.addEventListener("change", () => {
-    selectedDay = Number(weatherDate.value);
-    renderWeather();
-  });
-
-  /*Uppdaterar dropdown-menyn så att den visar den valda dagen */
-  function renderDate() {
-    weatherDate.value = selectedDay;
-  }
-  /* Loopar igenom väderdatan, skapar väderraderna och sparar
-HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte. */
+  /* Loopar igenom väderdatan, skapar väderraderna och sparar HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte. */
   function renderWeatherRows(data, startIndex, endIndex) {
     if (weatherCache[selectedDay] !== undefined) {
       weatherContainer.innerHTML = weatherCache[selectedDay];
@@ -130,7 +71,7 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
     weatherCache[selectedDay] = weatherContainer.innerHTML;
   }
 
-  /* Hämta dagens data*/
+  // Visar aktuellt väder och dagens återstående timmar
   async function weatherToday() {
     const data = await getCachedWeather();
     weatherContainer.innerHTML = "";
@@ -178,6 +119,40 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
     renderWeatherRows(data, startIndex, endIndex);
   }
 
+  // Skapar alternativ i dropdown-menyn för de kommande sju dagarna
+  function createDateOptions() {
+    for (let i = 0; i < 7; i++) {
+      const selectedDate = new Date();
+      selectedDate.setDate(selectedDate.getDate() + i);
+
+      const date = selectedDate.toLocaleDateString("sv-SE", {
+        day: "numeric",
+        month: "long",
+      });
+
+      const weekday = selectedDate.toLocaleDateString("sv-SE", {
+        weekday: "long",
+      });
+
+      const option = document.createElement("option");
+      option.value = i;
+
+      if (i === 0) {
+        option.textContent = "Idag, " + date;
+      } else if (i === 1) {
+        option.textContent = "Imorgon, " + date;
+      } else {
+        option.textContent = weekday + ", " + date;
+      }
+
+      weatherDate.appendChild(option);
+    }
+  }
+  /*Uppdaterar dropdown-menyn så att den visar den valda dagen */
+  function renderDate() {
+    weatherDate.value = selectedDay;
+  }
+
   // Avgör vilken väderprognos som ska visas utifrån vald dag
   async function renderWeather() {
     try {
@@ -194,7 +169,39 @@ HTML för den valda dagen. om det redan finns HTML för dagen ersätts den inte.
     }
   }
 
+  /* Knapp för navigering tillbaka*/
+  /* Går tillbaka en dag om användaren inte redan är på dagens datum */
+  previous.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (selectedDay > 0) {
+        selectedDay--;
+        renderWeather();
+      }
+    });
+  });
+  //Knapp för navigering framåt
+  /* Går framåt en dag om användaren inte redan är på sista dagen, skapar selected-day för kommande index */
+  next.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (selectedDay < 6) {
+        selectedDay++;
+        renderWeather();
+      }
+    });
+  });
+
+  //Uppdaterar väderprognosen när användaren väljer en dag i dropdown-menyn
+  weatherDate.addEventListener("change", () => {
+    selectedDay = Number(weatherDate.value);
+    renderWeather();
+  });
+
+  //Skapar datumalternativ i drop down
+  createDateOptions();
+
+  //Visar dagens väder
   renderWeather();
 }
 
+//Startar vädersidan
 weatherPage();
