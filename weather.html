@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kålltorpsbladet | Vädret</title>
+    <link rel="stylesheet" href="css/import.css" />
+    <script src="js/header.js" defer></script>
+    <script src="js/weather-api.js" defer></script>
+    <script src="js/weather-page.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="header"></div>
+    <main>
+      <div class="weatherpage-main">
+        <h1 class="visually-hidden">Vädret i Kålltorp</h1>
+        <div class="weatherpage-navigation">
+          <button class="weatherpage-previous" aria-label="Föregående dag">←</button>
+
+          <select class="weatherpage-date" aria-label="Välj prognosdag"></select>
+
+          <button class="weatherpage-next" aria-label="Nästa dag">→</button>
+        </div>
+        <section class="weatherpage-current">
+          <p class="weatherpage-current_now"></p>
+
+          <div class="current-container">
+            <div class="weatherpage-current_tempicon">
+              <img class="weatherpage-current_icon" alt="" />
+
+              <div class="weather-current-info">
+                <p class="weatherpage-current_description"></p>
+                <p class="weatherpage-current_temperature"></p>
+              </div>
+            </div>
+
+            <div class="weather-current-second">
+              <div class="weather-current-detail">
+                <p class="weather-current-label">Nederbörd</p>
+                <p class="weatherpage-current_precipitation"></p>
+              </div>
+
+              <div class="weather-current-detail">
+                <p class="weather-current-label">Vind</p>
+                <p class="weatherpage-current_wind_speed"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="weatherpage-all">
+          <template class="weatherpage-template">
+            <div class="weatherpage-row">
+              <p class="weatherpage-hour"></p>
+              <img class="weatherpage_icon" alt="" />
+              <p class="weatherpage_temperature"></p>
+              <p class="weatherpage_description"></p>
+              <p class="weatherpage_precipitation"></p>
+              <p class="weatherpage_wind_speed"></p>
+            </div>
+          </template>
+          <div class="weatherpage-labels">
+            <p>Tid</p>
+            <p>Väder</p>
+            <p>Temperatur</p>
+            <p class="weatherpage-label-description">Beskrivning</p>
+            <p>Nederbörd</p>
+            <p class="weatherpage-label-windmobile">Vind</p>
+            <p class="weatherpage-label-winddesk">Vindhastighet</p>
+          </div>
+
+          <div class="weatherpage-forecast"></div>
+          <div class="weatherpage-navigation" id="bottom-buttons">
+            <button class="weatherpage-previous" aria-label="Föregående dag">←</button>
+            <button class="weatherpage-next" aria-label="Nästa dag">→</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <h2>Kålltorpsbladet</h2>
+      <p>Din lokala nyhetskälla i Kålltorp med omnejd.</p>
+      <nav class="footer-navigation">
+        <a href="index.html">Startsida</a>
+        <a href="#">Nyheter</a>
+        <a href="weather.html">Väder</a>
+        <a href="#">Trafik</a>
+        <a href="#">Kontakt</a>
+      </nav>
+      <div class="footer-bottom">
+        <p>© 2026 Kålltorpsbladet. Alla rättigheter förbehållna.</p>
+      </div>
+    </footer>
+  </body>
+</html>

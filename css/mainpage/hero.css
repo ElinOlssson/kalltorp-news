@@ -1,0 +1,131 @@
+.main-section {
+  margin: 0;
+}
+.hero-content {
+  position: relative;
+  margin-inline: 8px;
+  background-color: var(--color-green-dark);
+  border-radius: 10px;
+  overflow: hidden;
+  animation: fadeIn 1s ease-in;
+}
+
+.hero-content img {
+  display: block;
+  width: 100%;
+}
+
+.hero-content-text {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 12px;
+}
+
+.hero-content-text_title {
+  font-family: var(--font-body-inter);
+  color: var(--color-text-light);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-content-text h2 {
+  font-family: var(--font-heading-playfair);
+  color: var(--color-text-light);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.hero-content-text_p {
+  font-family: var(--font-body-inter);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-row);
+}
+
+.hero-content-text a {
+  display: block;
+  align-self: flex-start;
+  font-size: 13px;
+  background-color: transparent;
+  padding: 10px 18px;
+  color: var(--color-text-light);
+  border: 1px solid var(--color-boarder);
+  border-radius: 5px;
+  margin-top: 5px;
+  text-align: center;
+  font-family: var(--font-body-inter);
+  text-decoration: none;
+}
+
+@media screen and (min-width: 1024px) {
+  .main-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    margin-left: 25px;
+    gap: 20px;
+  }
+  .hero-content {
+    margin-top: 30px;
+    margin-left: 0px;
+    margin-right: 0px;
+    background-color: transparent;
+  }
+
+  .hero-content-text_title {
+    font-size: 16px;
+    color: var(--color-text-light);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .hero-content-text {
+    position: absolute;
+    top: 25px;
+    left: 40px;
+    right: 40px;
+    bottom: 25px;
+    gap: 15px;
+  }
+
+  .hero-content-text h2 {
+    padding-top: 0;
+    margin-top: auto;
+    font-size: clamp(28px, 3.5vw, 56px);
+  }
+
+  .hero-content-text_p {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--color-text-light);
+  }
+
+  .hero-content-text a {
+    width: 30%;
+    padding: 7px 10px 7px 5px;
+    background-color: var(--color-accent);
+    border-radius: 8px;
+  }
+
+  .hero-content-text a:hover {
+    background-color: var(--color-green-dark);
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .hero-content-text h2 {
+    font-size: 56px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  } to {
+    opacity: 100%;
+  }
+}

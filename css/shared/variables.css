@@ -3,25 +3,34 @@
   margin: 0;
 }
 
+body {
+  background-color: var(--color-background);
+}
+
 :root {
   /*Background color*/
   --color-background: #fdf6ed;
-  --color-surface: #f6efe4; /*police, weather section*/
-  --color-card: #fbf4e8;
+  --color-surface: #dbe2df; /*police, weather section*/
+  --color-surface-secondary: #fbf4e8;
 
   /*Brand color*/
   --color-primary: #162014;
-  --color-accent: #464f35;
+  --color-accent: #1f1710;
+  --color-current: #4d5c56;
   --color-green-dark: #2c3822;
-  --color-green-light: #d8dcb6;
+  --color-orange: rgb(191, 141, 35);
+
 
   /* Text colors */
   --color-text: #111111;
-  --color-text-muted: #66665e;
   --color-text-light: #fdf6ed;
+  --color-text-brown: rgb(41, 34, 19);
+
+  /*Border color */
+  --color-boarder: #b7b9ac;
+  --color-row: #e2ddd4;
 
   /* Fonts */
-  --font-heading-libre: "Libre Baskerville", serif;
   --font-heading-playfair: "Playfair Display", serif;
   --font-body-inter: "Inter", sans-serif;
 }

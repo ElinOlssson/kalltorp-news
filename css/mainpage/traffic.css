@@ -1,0 +1,134 @@
+.main-right-traffic {
+  margin: 20px 8px;
+  border-radius: 10px;
+  padding: 20px;
+  background-color: var(--color-green-dark);
+  color: var(--color-text-light);
+  animation: fadeIn 1s ease-in;
+}
+
+.traffic-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  font-family: var(--font-body-inter);
+  font-weight: 700;
+  font-size: 20px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.traffic-line[data-line="1"] {
+  border-color: #003c5c;
+}
+
+.traffic-lines {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.traffic-icon {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.traffic-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--color-boarder);
+}
+
+.traffic-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.traffic-status {
+  color: var(--color-orange);
+  font-weight: 500;
+}
+
+.traffic-time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--color-background);
+}
+
+.main-right-traffic h2 {
+  font-family: var(--font-heading-playfair);
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.main-right-traffic p,
+.traffic-ongoing,
+.traffic-planned {
+  font-family: var(--font-body-inter);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.traffic-row:last-child {
+  border-bottom: none;
+}
+
+.main-right-traffic h3 {
+  font-family: var(--font-body-inter);
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--color-boarder);
+}
+
+.traffic-monitored-lines {
+  display: flex;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.traffic-title {
+  font-weight: 700;
+}
+
+.main-right-traffic .traffic-source {
+  display: flex;
+  font-size: 12px;
+  color: #c5c0b7;
+  margin-top: 16px;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.traffic-source a {
+  color: inherit;
+}
+
+@media screen and (min-width: 1024px) {
+
+  .main-right-traffic {
+    margin: 0 25px 0px 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 100%;
+  }
+}

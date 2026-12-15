@@ -1,0 +1,5 @@
+.env
+.secrets
+vendor/
+traffic-token.php
+token.json

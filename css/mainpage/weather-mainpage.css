@@ -1,0 +1,101 @@
+.main-right-weather {
+  display: block;
+  min-height: 200px;
+  background-color: var(--color-surface);
+  color: inherit;
+  margin: 20px 8px;
+  border-radius: 10px;
+  padding: 15px;
+  color: var(--color-accent);
+  text-decoration: none;
+  animation: fadeIn 1s ease-in;
+}
+
+.weather-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.weather-current {
+  margin-top: 10px;
+  margin-left: 10px;
+}
+
+.weather-current h2 {
+  font-family: var(--font-body-inter);
+  font-size: clamp(22px, 1.6vw, 24px);
+  margin-left: 7px;
+  font-weight: 400;
+}
+
+.weather-current_hour {
+  font-family: var(--font-body-inter);
+  font-size: 18px;
+  margin-top: 7px;
+  margin-left: 7px;
+}
+
+.weather-current_temperature {
+  font-size: clamp(36px, 4vw, 64px);
+  font-family: var(--font-body-inter);
+}
+
+.weather-current_icon {
+  width: clamp(50px, 6vw, 120px);
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+.weather-current_tempicon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.weather-current_description {
+  text-align: center;
+  font-family: var(--font-body-inter);
+  font-size: clamp(14px, 1.3vw, 20px);
+}
+
+/* resterande väderprognoser */
+.weather-time-section {
+  margin-top: 70px;
+  border-left: 1px solid var(--color-text-muted);
+  padding: 0 8px;
+}
+
+.weather-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-family: var(--font-body-inter);
+}
+
+.weather-time_icon {
+  width: clamp(24px, 2.5vw, 40px);
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+@media screen and (min-width: 1024px) {
+  .main-right-weather {
+    min-height: 200px;
+    margin: 30px 25px 0 0;
+  }
+  .main-right-weather:hover {
+    cursor: pointer;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 100%;
+  }
+}
